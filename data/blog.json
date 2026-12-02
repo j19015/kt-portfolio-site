@@ -1,5 +1,11 @@
 [
   {
+    "title": "【ブログ改善】AI に毎朝ブログを点検してもらって、1週間で Issue→PR を12本回した話",
+    "url": "https://kt-tech.blog/blogs/blog-improvement-ai-issue-pr-week1",
+    "date": "2026-12-02",
+    "description": "このブログの改善を、AI に毎朝点検してもらって Issue→PR で回すようにしてみました。1週間で Issue 36件を立てて PR 12本をマージし、Search Console で見つかったインデックスの問題、スマホの読みやすさ、トップと記事ページの構成、表示速度の測り方までを直した内容をまとめています。"
+  },
+  {
     "title": "【Herdr】スマホアプリから Mac に入る — Tailscale の ACL と sshd を絞ってからつなぐ",
     "url": "https://kt-tech.blog/blogs/herdr-mobile-tailscale-ssh",
     "date": "2026-11-10",
@@ -28,11 +34,5 @@
     "url": "https://kt-tech.blog/blogs/env-local-to-1password",
     "date": "2026-11-10",
     "description": "ローカルの .env.local と .dev.vars に平文で置いていた秘密情報を 1Password に移して、op run で実行時にだけ渡すようにしました。.env.op の書き方、スクリプト側の対応、値を画面に出さずに移行した手順をまとめています。"
-  },
-  {
-    "title": "【Cloudflare】D1 と Turnstile で記事に「参考になった」ボタンを付けてみた",
-    "url": "https://kt-tech.blog/blogs/reactions-d1-turnstile",
-    "date": "2026-11-10",
-    "description": "このブログの記事末に「参考になった」ボタンを付けました。件数は Cloudflare D1 に保存して、bot 対策に Turnstile を使っています。有料プランで何にお金を払っていたのか、D1 の料金で不安だったところ、Terraform での管理までまとめています。"
   }
 ]
