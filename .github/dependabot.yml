@@ -16,6 +16,10 @@ updates:
     cooldown:
       default-days: 3
     open-pull-requests-limit: 5
+    ignore:
+      # postprocessing 6.39 が three 0.186 未満しか受け付けないので、対応版が出るまで上げない（#20）
+      - dependency-name: three
+        versions: [">= 0.186.0"]
     groups:
       # マイナーとパッチは1本の PR にまとめる。メジャーは個別に出て、内容を見て判断する
       minor-and-patch:
