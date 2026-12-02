@@ -73,10 +73,12 @@ export default function Works() {
         {WORKS.map((work) => (
           <li key={work.name}>
             <article className="group relative grid overflow-hidden rounded-2xl bg-night-2 ring-1 ring-line transition-[box-shadow] duration-300 hover:ring-lamp/50 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-              {/* 5:4 で撮ってある。md以上ではテキスト側の高さに合わせて伸びるが、
-                  元の比率がカードの比率に近いので object-cover でもほとんど切れない。
+              {/* サムネイルは 1200×960（5:4）で撮ってあり、枠も常に 5:4 にして全体を見せる。
+                  md以上ではカードの高さが説明文で決まり画像枠より縦長になるので、
+                  枠をテキスト側の高さに合わせて伸ばすと object-cover で左右が大きく切れる。
+                  そのため md:self-start で上に寄せ、下の余白はカードの背景色のままにしている。
                   以前は背景になじませるため暗く沈めていたが、作品が見えにくいだけだったのでやめた */}
-              <figure className="relative aspect-[5/4] overflow-hidden bg-surface md:aspect-auto">
+              <figure className="relative aspect-[5/4] overflow-hidden bg-surface md:self-start">
                 <Image
                   src={work.thumbnail}
                   alt={work.thumbnailAlt}
