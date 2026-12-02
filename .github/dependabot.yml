@@ -1,16 +1,20 @@
-# 依存パッケージと GitHub Actions の更新 PR を週1回まとめて出す。
-# 脆弱性の修正（security updates）はこの設定と別に、見つかりしだい出る
-# （リポジトリの Settings > Code security で Dependabot alerts / security updates を有効にしておく）。
-# PR 用の CI が無いので、マージ前に手元で `npm run build` と `npm run lint` を回すこと。
+# 依存パッケージと GitHub Actions の更新 PR を毎日 8:00 にまとめて出す（#13）。
+# マイナーとパッチは PR Check の build が通れば automerge ジョブが自動でマージする。
+# メジャーは自動でマージせず、PR を残して朝の報告で知らせる。
+#
+# cooldown: 公開から3日たったバージョンだけを提案させる。乗っ取られたパッケージの
+# 新しいバージョンがすぐに自動マージされるのを避けるため。脆弱性の修正（security updates）は
+# この待ち時間なしで出る（Settings > Code security で security updates を有効にしておく）。
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
+      interval: daily
+      time: "08:00"
       timezone: Asia/Tokyo
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     groups:
       # マイナーとパッチは1本の PR にまとめる。メジャーは個別に出て、内容を見て判断する
@@ -19,10 +23,11 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
+      interval: daily
+      time: "08:00"
       timezone: Asia/Tokyo
+    cooldown:
+      default-days: 3
     groups:
       actions:
-        patterns: ["*"]
+        update-types: [minor, patch]
