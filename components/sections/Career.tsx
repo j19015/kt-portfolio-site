@@ -77,7 +77,7 @@ function CompanyBlock({
               </div>
             </>
           )}
-          <div className="mt-2 text-[10px] text-faint/70">
+          <div className="mt-2 text-[10px] text-faint">
             {formatDuration(group.start, group.end, locale)}
           </div>
         </div>
