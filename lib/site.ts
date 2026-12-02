@@ -36,6 +36,7 @@ export const SITE = {
 export const SECTIONS = [
   { id: "hero", label: "Index" },
   { id: "about", label: "About" },
+  { id: "principles", label: "Principles" },
   { id: "career", label: "Career" },
   { id: "skills", label: "Skills" },
   { id: "next", label: "Next" },

@@ -40,6 +40,12 @@ export type Education = {
 };
 export type LinkItem = { label: string; url: string };
 export type NextItem = { no: string; title: string; body: string };
+/** 開発で大事にしていること。柱と、その具体的なやり方・一緒に働くうえでの約束 */
+export type Principles = {
+  items: NextItem[];
+  practices: string[];
+  workingStyle: string[];
+};
 
 export type CareerData = {
   profile: {
@@ -49,6 +55,8 @@ export type CareerData = {
     location: string;
     summary: string;
     next: string;
+    /** About に添える仕事の外の一言。無ければ欄ごと出さない */
+    offHours?: string;
   };
   career: RawCareerEntry[];
   skills: SkillGroup[];
@@ -56,6 +64,7 @@ export type CareerData = {
   awards?: Award[];
   education?: Education[];
   nextItems?: NextItem[];
+  principles?: Principles;
   links: LinkItem[];
 };
 
@@ -70,6 +79,15 @@ type Translations = {
   awards?: Record<string, string>;
   education?: Record<string, { school?: string; note?: string }>;
   nextItems?: Record<string, { title?: string; body?: string }>;
+  /**
+   * 柱は no をキーに上書き。箇条書きは1行ずつ対応させると
+   * 日本語側の並べ替えで訳がずれるので、配列ごと置き換える
+   */
+  principles?: {
+    items?: Record<string, { title?: string; body?: string }>;
+    practices?: string[];
+    workingStyle?: string[];
+  };
   /** 分類名。いまは日英とも英語なので使っていないが、訳したくなったら足せる */
   skills?: Record<string, string>;
 };
@@ -137,8 +155,16 @@ export type LocalizedData = {
   awards: Award[];
   education: Education[];
   nextItems: NextItem[];
+  principles: Principles;
   links: LinkItem[];
 };
+
+/**
+ * 箇条書きの訳を当てる。件数が日本語と合わないときは訳が古いとみなし、
+ * ずれた対応で別の文が出るよりは日本語のまま見せる
+ */
+const pickList = (ja: string[], en: string[] | undefined) =>
+  en && en.length === ja.length ? en : ja;
 
 function localize(locale: Locale): LocalizedData {
   const t = dict(locale);
@@ -185,6 +211,21 @@ function localize(locale: Locale): LocalizedData {
       ...i,
       ...t.nextItems?.[i.no],
     })),
+
+    principles: {
+      items: (JA.principles?.items ?? []).map((i) => ({
+        ...i,
+        ...t.principles?.items?.[i.no],
+      })),
+      practices: pickList(
+        JA.principles?.practices ?? [],
+        t.principles?.practices,
+      ),
+      workingStyle: pickList(
+        JA.principles?.workingStyle ?? [],
+        t.principles?.workingStyle,
+      ),
+    },
 
     // ラベルは "GitHub" などのサービス名なので訳さない
     links: JA.links,

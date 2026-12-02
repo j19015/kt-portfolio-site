@@ -41,7 +41,7 @@ export default function Skills() {
   const { locale } = useLocale();
 
   return (
-    <Section id="skills" index="03" label="Skills">
+    <Section id="skills" index="04" label="Skills">
       <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
         {getData(locale).skills.map((group, i) => (
           <Reveal key={group.category} delay={(i % 3) * 0.06}>

@@ -62,6 +62,12 @@ export default function About() {
 
             <Field label="Based in">{data.profile.location}</Field>
 
+            {data.profile.offHours && (
+              <Field label="Off hours">
+                <p className="leading-relaxed">{data.profile.offHours}</p>
+              </Field>
+            )}
+
             {data.education.length ? (
               <Field label="Education">
                 {data.education.map((e) => (

@@ -11,7 +11,7 @@ export default function Contact() {
   const data = getData(locale);
 
   return (
-    <Section id="contact" index="07" label="Contact">
+    <Section id="contact" index="08" label="Contact">
       <Reveal>
         <p className="mb-12 max-w-lg text-[14px] leading-loose text-ink/70">
           {UI[locale].contactLead}

@@ -197,7 +197,7 @@ export default function Career() {
   // 1件だけのセクションが並んで間延びする。
   // 職務経歴書の原典も、この2件を「その他の経歴」でまとめている
   return (
-    <Section id="career" index="02" label="Career">
+    <Section id="career" index="03" label="Career">
       <Group label={t.fulltime.label} sub={t.fulltime.sub} entries={by("fulltime")} />
       <Group label={t.contract.label} sub={t.contract.sub} entries={by("contract")} />
       <Group label={t.other.label} sub={t.other.sub} entries={by("parttime", "intern")} />

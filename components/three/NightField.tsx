@@ -28,7 +28,15 @@ export const START_Z = 20;
 export const CAMERA_Y = CAT_SIZE * 1.28;
 
 /** 猫が振り返る節目。ヒーローとフッターは除く */
-const WATCH_SECTIONS = ["about", "career", "skills", "next", "works", "blog"];
+const WATCH_SECTIONS = [
+  "about",
+  "principles",
+  "career",
+  "skills",
+  "next",
+  "works",
+  "blog",
+];
 /** 明かりの数からカメラの総移動距離を出す。末尾に余白を足して最後の1枚も通り抜ける */
 export const travelFor = (poolCount: number) => (poolCount - 1) * POOL_GAP + 12;
 

@@ -43,6 +43,9 @@ type Dict = {
   count: (n: number) => string;
   /** Next の冒頭。em の部分だけ琥珀色で出る */
   nextLead: { pre: string; em: string; post: string };
+  /** Principles の下に並ぶ2つの箇条書きの見出し */
+  practicesLabel: string;
+  workingStyleLabel: string;
   /** Contact の導入文 */
   contactLead: string;
   /** About の Name 欄。主・副の並びが言語で入れ替わる */
@@ -66,6 +69,8 @@ export const UI: Record<Locale, Dict> = {
       em: "回せる範囲",
       post: "を広げたい。",
     },
+    practicesLabel: "もう少し具体的にいうと",
+    workingStyleLabel: "一緒に働くうえで",
     contactLead: "各プラットフォームで発信・活動しています。お気軽にどうぞ。",
     name: (ja, en) => ({ primary: ja, secondary: en }),
     paren: (s) => `（${s}）`,
@@ -85,6 +90,8 @@ export const UI: Record<Locale, Dict> = {
       em: "what I can run",
       post: ".",
     },
+    practicesLabel: "In practice",
+    workingStyleLabel: "Working together",
     contactLead: "I'm active on these platforms — feel free to reach out.",
     name: (ja, en) => ({ primary: en, secondary: ja }),
     paren: (s) => `(${s})`,
