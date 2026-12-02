@@ -4,7 +4,7 @@
  * サーバーランタイムを持たない（output: "export"）ので、ロケール判定は
  * すべてクライアントで行う。初期HTMLは常に日本語で焼かれ、
  * マウント直後に URL の ?lang= と localStorage を読んで切り替える。
- * 切り替えが見えないのは、その間まだ Loader の幕が下りているため。
+ * 英語版のときは layout.tsx の小さなスクリプトが本文を隠しておき、切り替え後に見せる。
  */
 import { SITE } from "@/lib/site";
 
@@ -26,7 +26,7 @@ export const LOCALE_PARAM = "lang";
  * `*.en.json` / `en` キーが持つので、ここはUIの地の文だけを扱う。
  */
 type Dict = {
-  /** SideNav の aria-label */
+  /** SiteHeader のナビの aria-label */
   navLabel: string;
   /** 言語切り替えの aria-label */
   langLabel: string;
@@ -41,13 +41,26 @@ type Dict = {
   other: { label: string; sub: string };
   /** グループ見出し右端の件数 */
   count: (n: number) => string;
-  /** Next の冒頭。em の部分だけ琥珀色で出る */
+  /** Next の冒頭。pre + em + post を1文として出す */
   nextLead: { pre: string; em: string; post: string };
   /** Principles の下に並ぶ2つの箇条書きの見出し */
   practicesLabel: string;
   workingStyleLabel: string;
   /** Contact の導入文 */
   contactLead: string;
+  /** セクション見出しの下に添える一言。英語では見出しと重複するので空 */
+  sectionNote: Record<string, string>;
+  /** 在職・稼働中の印 */
+  active: string;
+  /** Works のリンク */
+  visitSite: string;
+  repository: string;
+  updated: string;
+  allOnGithub: string;
+  /** Blog の末尾のリンク */
+  readMore: string;
+  /** 「本文へ」スキップリンク */
+  skipToContent: string;
   /** About の Name 欄。主・副の並びが言語で入れ替わる */
   name: (ja: string, en: string) => { primary: string; secondary: string };
   /** About の学歴の補足を包む括弧。全角/半角を使い分ける */
@@ -72,6 +85,23 @@ export const UI: Record<Locale, Dict> = {
     practicesLabel: "もう少し具体的にいうと",
     workingStyleLabel: "一緒に働くうえで",
     contactLead: "各プラットフォームで発信・活動しています。お気軽にどうぞ。",
+    sectionNote: {
+      about: "自己紹介",
+      principles: "開発で大事にしていること",
+      career: "経歴",
+      skills: "使ってきた技術",
+      next: "これからやりたいこと",
+      works: "作ったもの",
+      blog: "最近書いた記事",
+      contact: "連絡先",
+    },
+    active: "稼働中",
+    visitSite: "サイトを見る",
+    repository: "リポジトリ",
+    updated: "更新",
+    allOnGithub: "GitHub ですべて見る",
+    readMore: "kt-tech.blog で記事をもっと読む",
+    skipToContent: "本文へ移動",
     name: (ja, en) => ({ primary: ja, secondary: en }),
     paren: (s) => `（${s}）`,
   },
@@ -93,6 +123,14 @@ export const UI: Record<Locale, Dict> = {
     practicesLabel: "In practice",
     workingStyleLabel: "Working together",
     contactLead: "I'm active on these platforms — feel free to reach out.",
+    sectionNote: {},
+    active: "Active",
+    visitSite: "Visit site",
+    repository: "Repository",
+    updated: "Updated",
+    allOnGithub: "View all on GitHub",
+    readMore: "Read more on kt-tech.blog",
+    skipToContent: "Skip to content",
     name: (ja, en) => ({ primary: en, secondary: ja }),
     paren: (s) => `(${s})`,
   },
