@@ -12,7 +12,7 @@ export default function Next() {
   const lead = UI[locale].nextLead;
 
   return (
-    <Section id="next" index="04" label="What's Next">
+    <Section id="next" index="05" label="What's Next">
       <Reveal>
         <p className="mb-16 max-w-2xl text-[clamp(1rem,2.2vw,1.35rem)] leading-[1.9] font-medium text-balance text-ink">
           {/* 3本の柱を貫く一行。ここだけ大きく置いて視線の起点にする */}

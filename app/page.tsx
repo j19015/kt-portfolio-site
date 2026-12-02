@@ -6,6 +6,7 @@ import LangToggle from "@/components/ui/LangToggle";
 import Loader from "@/components/ui/Loader";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
+import Principles from "@/components/sections/Principles";
 import Career from "@/components/sections/Career";
 import Skills from "@/components/sections/Skills";
 import Next from "@/components/sections/Next";
@@ -26,6 +27,7 @@ export default function Home() {
         <main className="relative z-10">
           <Hero />
           <About />
+          <Principles />
           <Career />
           <Skills />
           <Next />

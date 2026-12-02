@@ -40,6 +40,9 @@ npm run feeds    # 外部データだけ取り直す
 
 - 会社名の `（業務委託）` は自動で `CONTRACT` バッジに変換される（`lib/career.ts` の `parseCompany`）
 - 経歴を1件増やすと、床の明かりも1つ増える
+- 「開発で大事にしていること」（Principles セクション）は `principles`。柱4本は `items`、箇条書きは `practices` / `workingStyle`
+- About の「Off hours」「Want to try」欄は `profile.offHours` / `profile.wantToTry`（1要素1行）。空にすれば欄ごと出なくなる
+- Principles と Off hours の文面はブログの About（kt-tech.blog/about）と同じにしている。片方を直したらもう片方も直す
 
 ### 肩書き・キャッチコピー
 
@@ -57,7 +60,8 @@ npm run feeds    # 外部データだけ取り直す
 | `lib/i18n.ts` の `UI` | 画面に直接書かれている文言（セクションの地の文など） |
 
 `career.en.json` のキーは `data/career.json` の **`"会社名|開始年月"`**（例: `"株式会社Hakky（業務委託）|2025-01"`）。
-資格・受賞・学歴は日本語の名称そのものがキー、`nextItems` は `no` がキーになる。
+資格・受賞・学歴は日本語の名称そのものがキー、`nextItems` と `principles.items` は `no` がキーになる。
+`principles.practices` / `workingStyle` は配列ごと置き換えで、件数が日本語と違うと日本語のまま表示される。
 
 **訳が無い項目は日本語のまま表示される**ので、経歴を1件足したときに英訳を後回しにしても壊れない。
 英訳を足すときは、日本語側に対応するキーがあるものだけ書けばよい。

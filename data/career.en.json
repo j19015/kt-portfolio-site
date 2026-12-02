@@ -1,16 +1,24 @@
 {
-  "_comment": "career.json の英語訳。日本語版が正で、ここは差分の上書き。career のキーは career.json の \"company|start\"、certifications / awards / education は日本語の名称、nextItems は no。訳が無い項目は日本語のまま出るので、増やすときは足したいものだけ書けばよい。skills は分類名も項目名も英語なので訳を持たない",
+  "_comment": "career.json の英語訳。日本語版が正で、ここは差分の上書き。career のキーは career.json の \"company|start\"、certifications / awards / education は日本語の名称、nextItems と principles.items は no、principles の practices / workingStyle は配列ごと置き換え。訳が無い項目は日本語のまま出るので、増やすときは足したいものだけ書けばよい。skills は分類名も項目名も英語なので訳を持たない",
   "profile": {
     "title": "Product Engineer",
     "location": "Hamamatsu, Shizuoka, Japan (fully remote)",
-    "summary": "A product engineer working fully remotely from Hamamatsu, Shizuoka. I started out in backend development and now spend most of my time on the frontend with React and TypeScript, though depending on the period and the product I shift back into Node.js / Python (FastAPI) services or cloud infrastructure on AWS and Azure. My strengths are owning the work end to end — from choosing the technology through design, implementation and operations — and putting in place the machinery a team develops with: CI, coding standards, branching strategy. Lately I've been interested in taking AI agents (Claude Code) beyond personal productivity and shaping them into something a whole team can use with consistent results.",
-    "next": "I want to stay a T-shaped engineer: frontend as the deep stem, but able to go and pick up whatever else a product needs. Going forward I want to work on development workflows designed around AI agents, on developer experience and the platforms that support it, and on technology selection and architecture — widening the range where I can support a team from the technical side."
+    "summary": "A product engineer working fully remotely from Hamamatsu, Shizuoka. I started out in backend development and now spend most of my time on the frontend with React and TypeScript, though depending on the period and the product I shift back into Node.js / Python (FastAPI) services or cloud infrastructure on AWS and Azure. As a contractor, I rolled out a generative AI product (RAG, multi-agent) for large enterprises to about 300 users. My strengths are owning the work end to end — from choosing the technology through design, implementation and operations — and putting in place the machinery a team develops with: CI, coding standards, branching strategy. Lately I've been interested in taking AI agents (Claude Code) beyond personal productivity and shaping them into something a whole team can use with consistent results.",
+    "next": "I want to stay a T-shaped engineer: frontend as the deep stem, but able to go and pick up whatever else a product needs. Going forward I want to work on development workflows designed around AI agents, on developer experience and the platforms that support it, and on technology selection and architecture — widening the range where I can support a team from the technical side.",
+    "offHours": [
+      "I have two cats. Rather than me playing with them every day, they play with me.",
+      "Walking about 5 km at night is my daily routine. But I stop at Starbucks or McDonald's on the way back, so on balance it's probably a net negative."
+    ],
+    "wantToTry": [
+      "Try jobs I've never done through gig apps like Timee — a wedding venue (I'd probably get emotional), directing traffic at an intersection, a café (I want to be a handsome café worker; maybe in my next life)",
+      "Travel abroad, though with the cats it's hard. Once they're used to being looked after by someone else, I'd like to go"
+    ]
   },
   "career": {
     "KDDIアジャイル開発センター株式会社|2026-07": {
       "company": "KDDI Agile Development Center",
-      "role": "Member",
-      "description": "Building a new product as part of a scrum team. I set up a monorepo from scratch — a React / TypeScript / Vite SPA with a Python (FastAPI) and MongoDB backend — and made the conventions enforceable by configuration rather than prose, for example encoding the direction of dependencies (app → features → shared) as ESLint rules. I also built CI that only inspects the components that actually changed, and consolidated the guidelines for AI agents into a single AGENTS.md so the same rules apply whichever tool is used. In roughly the first month and a half I landed over 200 commits and launched three new services."
+      "role": "Tech Lead",
+      "description": "Tech lead of a roughly ten-person development project, building a new product with scrum. I set up a monorepo from scratch — a React / TypeScript / Vite SPA with a Python (FastAPI) and MongoDB backend — and made the conventions enforceable by configuration rather than prose, for example encoding the direction of dependencies (app → features → shared) as ESLint rules. I also built CI that only inspects the components that actually changed, and consolidated the guidelines for AI agents into a single AGENTS.md so the same rules apply whichever tool is used. In roughly the first month and a half I landed over 200 commits and launched three new services."
     },
     "株式会社エムニ（業務委託）|2025-12": {
       "company": "Emuni",
@@ -110,5 +118,36 @@
       "title": "Technology selection and architecture",
       "body": "Frontend is my base, but I go and pick up whatever else a product needs, from backend through infrastructure. I want to grow that cross-domain judgement into something I can take on as design responsibility."
     }
+  },
+  "principles": {
+    "items": {
+      "01": {
+        "title": "Cross boundaries",
+        "body": "My mindset is close to a product engineer's. I don't think an engineer's job is only writing code, so I want to be part of deciding what to build in the first place. I actively build consensus with the PO and run meetings that bring stakeholders in — involving as many people as possible is what makes a better product."
+      },
+      "02": {
+        "title": "Good products come from good teams",
+        "body": "A team that runs smoothly makes better things than one person pushing hard. So I put real effort into an atmosphere where people feel free to talk, and an environment where everyone can build without getting lost. And I love a good chat."
+      },
+      "03": {
+        "title": "Build small, ship fast",
+        "body": "Rather than polishing something before showing it, I'd rather share it early, even half-done, and get feedback — misalignment surfaces much sooner. I've worked in scrum for a long time and earned the Registered Scrum Master certification."
+      },
+      "04": {
+        "title": "Don't aim for perfect on day one",
+        "body": "Shipping something that works and fixing it while watching how it's used leads to higher quality in the end. A lukewarm first reaction is fine — it means the problems are clearly visible. Moving forward on a vague sense that things are fine is the real mistake. I often roll out new features in stages, from Beta to GA."
+      }
+    },
+    "practices": [
+      "Rules written only in documents slowly stop being followed, so I put them into lint and CI and let machines check them",
+      "I keep PRs as small as I can, and attach before/after screenshots when the UI changes — anything to lighten the reviewer's load",
+      "When choosing a technology or a model, I try a few and compare before deciding",
+      "I'm bad at doing the same task over and over, so before I know it, it has become a script or a Claude Code skill"
+    ],
+    "workingStyle": [
+      "Decisions get written down somewhere so they don't scroll away and vanish in chat",
+      "I ask early when I don't understand something — and then dig in on my own until it makes sense",
+      "Review comments are always welcome"
+    ]
   }
 }

@@ -67,7 +67,7 @@ export default function Works() {
   if (WORKS.length === 0) return null;
 
   return (
-    <Section id="works" index="05" label="Works">
+    <Section id="works" index="06" label="Works">
       <ul className="flex flex-col gap-6">
         {WORKS.map((work, i) => {
           // 2枚並ぶので画像の位置を左右で入れ替えて、同じ形の繰り返しに見せない

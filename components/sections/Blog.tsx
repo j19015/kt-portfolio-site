@@ -8,7 +8,7 @@ export default function Blog() {
   if (POSTS.length === 0) return null;
 
   return (
-    <Section id="blog" index="06" label="Writing">
+    <Section id="blog" index="07" label="Writing">
       <ul>
         {POSTS.map((post, i) => {
           const { category, title, subtitle } = parsePostTitle(post.title);
