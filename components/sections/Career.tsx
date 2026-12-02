@@ -66,18 +66,22 @@ function CompanyBlock({
       <article className="group relative grid gap-4 border-t border-line py-9 md:grid-cols-[132px_1fr] md:gap-10">
         <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-ember/60 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
 
-        <div className="font-mono text-[11px] leading-relaxed text-faint">
+        {/* PC は年月を縦に積んで左の列にする。スマホで同じことをすると会社名の前に
+            4行ぶんの高さを取るので、md 未満は「開始 – 終了 · 期間」の1行にする（#7） */}
+        <div className="flex flex-wrap items-baseline gap-x-2 font-mono text-[11px] leading-relaxed text-faint md:block">
           <div className="text-ember/80">{fmt(group.start, locale)}</div>
           {/* 開始と終了が同じ月なら重ねて出さない */}
           {group.start !== group.end && (
             <>
-              <div className="my-1 h-3 w-px bg-line md:my-1.5" />
+              <span aria-hidden className="md:hidden">–</span>
+              <div aria-hidden className="my-1.5 hidden h-3 w-px bg-line md:block" />
               <div className={active ? "text-ink/70" : undefined}>
                 {fmt(group.end, locale)}
               </div>
             </>
           )}
-          <div className="mt-2 text-[10px] text-faint">
+          <span aria-hidden className="md:hidden">·</span>
+          <div className="text-[10px] text-faint md:mt-2">
             {formatDuration(group.start, group.end, locale)}
           </div>
         </div>
