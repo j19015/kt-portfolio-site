@@ -4,12 +4,19 @@ import { INDEXABLE, SITE } from "@/lib/site";
 import "./globals.css";
 
 // self-host。ビルド時に外部へ取りに行かないのでCI/CDが落ちない
+// Bricolage Grotesque（OFL）。Latin だけに絞って同梱している（opsz / wght の可変）。
+// 大きく組むと字幅が詰まって表情が出るので、名前や見出しに使う
 const display = localFont({
-  src: "../public/fonts/SpaceGrotesk.woff2",
+  src: "../public/fonts/BricolageGrotesque.woff2",
   variable: "--font-display",
   display: "swap",
   weight: "300 700",
 });
+
+// 英語版で開いたとき、日本語の初期HTMLが一瞬見えるのを防ぐ。
+// 描画前に同期で走らせる必要があるので、インラインのまま置く。
+// JS が動かなかったときに隠れたままにならないよう、3秒で必ず外す
+const langScript = `try{var q=new URLSearchParams(location.search).get("lang");var s=localStorage.getItem("portfolio.locale");if(q==="en"||(q!=="ja"&&s==="en")){var d=document.documentElement;d.classList.add("lang-pending");setTimeout(function(){d.classList.remove("lang-pending")},3000)}}catch(e){}`;
 
 // 日本語はOS標準に任せる（ヒラギノ/游ゴシック/Noto）。数MBの配信を避ける
 const bodyStack =
@@ -40,7 +47,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={display.variable}>
+    <html lang="ja" className={display.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: langScript }} />
+      </head>
       <body style={{ ["--font-body" as string]: bodyStack }}>{children}</body>
     </html>
   );

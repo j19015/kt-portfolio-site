@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
+/*
+ * 夜道の配色。
+ * 背景は黒ではなく月夜の紺。3Dの粒子（月明かり）と同じ寒色側に寄せて、
+ * アクセントは床に落ちる「窓明かり」の灯色にする。
+ * 経歴1件 = 窓明かり1枚という3Dの設定を、DOM側の目印（Career の四角）にも使う。
+ */
 @theme {
-  /* 背景: ほぼ黒に紫を一滴。3Dの発光を受け止める暗さ */
-  --color-void: #08080c;
-  --color-abyss: #0d0d14;
-  --color-surface: #14141d;
-  --color-line: #23232f;
+  --color-night: #0b0f1c;
+  --color-night-2: #10162a;
+  --color-surface: #161d33;
+  --color-line: #252e48;
 
-  /* 前景 */
-  --color-ink: #f2f0ec;
-  --color-muted: #8c8a99;
-  /* 補足の文字（項目名・期間など）にも使うので、背景 #08080c に対して
-     WCAG AA の 4.5:1 を超える明るさにする（void で約4.8:1、abyss で約4.6:1）（#55535f は約2.7:1 で読めなかった, #6）。
-     muted（約5.7:1）より一段暗いままにして階層は保つ */
-  --color-faint: #7c7a88;
+  --color-ink: #eeece6;
+  /* 本文の補足。背景 #0b0f1c に対して約 8:1 */
+  --color-muted: #aab0c2;
+  /* 日付・件数など。背景に対して約 5:1（WCAG AA の 4.5:1 を超える） */
+  --color-faint: #848ba1;
 
-  /* アクセント: 琥珀を主役に。テック系の青一色から外す */
-  --color-ember: #ff9d4d;
-  --color-ember-dim: #c26a24;
-  --color-cyan: #6ee7f0;
-  /* 稼働中を示す緑。琥珀は警告色に読めるので状態表示には使わない。
-     鮮やかすぎる緑は暗い背景から浮くため彩度を落としている */
-  --color-active: #3fcf6e;
+  /* 窓明かり。リンクのホバー・現在地・強調に使う */
+  --color-lamp: #f3b562;
+  /* 月明かり。3Dの粒子の色と揃えた寒色 */
+  --color-moon: #b9c8e6;
+  /* 稼働中。灯色は状態表示に使わない */
+  --color-active: #57d38a;
 
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -35,17 +36,33 @@
 }
 
 html {
-  background: var(--color-void);
+  background: var(--color-night);
   /* Lenisで制御するのでネイティブのsmoothは切る */
   scroll-behavior: auto;
 }
 
 body {
-  background: var(--color-void);
+  background: var(--color-night);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+}
+
+/* 日本語を文節の切れ目で折り返す（対応ブラウザのみ）。
+   見出しは常に、本文は1行が長い広い画面でだけ。狭い画面の本文でやると行末の凸凹が大きすぎる */
+h1, h2, h3, h4, h5 {
+  word-break: auto-phrase;
+}
+@media (min-width: 768px) {
+  body {
+    word-break: auto-phrase;
+  }
+}
+
+/* 日付・期間・件数は等幅数字で縦に揃える。等幅フォントは使わない */
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Lenis */
@@ -54,21 +71,83 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 ::selection {
-  background: var(--color-ember);
-  color: var(--color-void);
+  background: var(--color-lamp);
+  color: var(--color-night);
 }
 
-/* 3Dキャンバスは常に背面に固定。DOMのセクションがその上を流れる */
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* 3Dキャンバスは常に背面に固定。DOMのセクションがその上を流れる。
+   初期化が終わるまでは透明にしておき、文字を先に読めるようにする */
 .canvas-fixed {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-out-expo);
+}
+.canvas-fixed[data-ready="true"] {
+  opacity: 1;
+}
+
+/* 3Dを出さない環境（視差効果を減らす設定）向けの静止した背景。
+   窓明かりが床に落ちている様子だけを残す */
+.night-still {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 36% 18% at 74% 86%, rgb(243 181 98 / 0.18), transparent 70%),
+    radial-gradient(ellipse 22% 10% at 58% 70%, rgb(243 181 98 / 0.11), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 12%, rgb(185 200 230 / 0.06), transparent 70%),
+    var(--color-night);
+}
+
+/* ヒーローの名前がせり上がる、このページで唯一の入場の動き */
+.hero-rise {
+  animation: hero-rise 1.1s var(--ease-out-expo) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* セクションの暗幕。上下端は抜いて、継ぎ目に3Dだけが見える帯を作る */
+.section-scrim {
+  background: rgb(11 15 28 / 0.94);
+  mask-image: linear-gradient(to bottom, transparent 0, black 7rem, black calc(100% - 7rem), transparent 100%);
+}
+@media (min-width: 1024px) {
+  /* 広い画面では本文のある左側だけを沈め、右側は猫の歩く道として残す */
+  .section-scrim {
+    background: linear-gradient(
+      90deg,
+      rgb(11 15 28 / 0.96) 0%,
+      rgb(11 15 28 / 0.94) 70%,
+      rgb(11 15 28 / 0.7) 86%,
+      rgb(11 15 28 / 0.4) 100%
+    );
+  }
+}
+
+/* 英語版を開いたとき、日本語の初期HTMLが一瞬見えないようにする。
+   layout.tsx の小さなスクリプトが付け、LocaleProvider が外す */
+html.lang-pending main,
+html.lang-pending [data-site-header] {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
