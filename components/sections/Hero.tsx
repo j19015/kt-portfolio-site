@@ -6,97 +6,82 @@ import { useLocale } from "@/components/LocaleProvider";
 import { UI } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
+/**
+ * ファーストビュー。
+ *
+ * 以前は名前を画面中央に置いていて、右から歩いてくる猫と文字が重なっていた。
+ * 文字は左下に寄せ、右側を猫の歩く道として空ける。
+ * 動きはこの名前の出だし1回だけにして、ほかのセクションは静かに置く。
+ */
 export default function Hero() {
   const { locale } = useLocale();
+  const t = UI[locale];
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
 
-  // 3Dが奥へ進むのに合わせて、文字は手前に留まりつつ沈んで消える
-  const y = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0, 0.6], ["blur(0px)", "blur(6px)"]);
+  // 3Dが奥へ進むのに合わせて、文字は少し沈みながら消える
+  const y = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+
+  const [first, ...rest] = SITE.nameEn.split(" ");
 
   return (
     <section
       ref={ref}
       id="hero"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center px-6"
+      aria-labelledby="hero-name"
+      className="relative flex min-h-[100svh] flex-col justify-end pt-28 pb-14 md:pb-20"
     >
-      {/* 粒子の上に敷く暗幕。中心だけ落として文字を浮かせる */}
+      {/* 左下から暗くして文字を浮かせる。右上は3Dを素通しにする */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 58% 48% at 50% 48%, rgba(8,8,12,0.88) 0%, rgba(8,8,12,0.62) 42%, rgba(8,8,12,0) 76%)",
+            "linear-gradient(to top, rgb(11 15 28 / 0.94) 0%, rgb(11 15 28 / 0.6) 40%, rgb(11 15 28 / 0) 72%), linear-gradient(to right, rgb(11 15 28 / 0.65) 0%, rgb(11 15 28 / 0) 60%)",
         }}
       />
 
-      <motion.div style={{ y, opacity, filter: blur }} className="relative text-center">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.1 }}
-          className="mb-7 font-mono text-[10px] tracking-[0.45em] text-ember/90 uppercase"
+      <motion.div
+        style={{ y, opacity }}
+        className="relative mx-auto w-full max-w-7xl px-5 md:px-10"
+      >
+        <h1
+          id="hero-name"
+          className="font-display text-[clamp(3.5rem,13.5vw,11rem)] leading-[0.84] font-semibold tracking-[-0.045em] text-ink"
         >
-          {SITE.location}
-        </motion.p>
-
-        <h1 className="font-display text-[clamp(2.5rem,9.5vw,7.5rem)] leading-[0.9] font-medium tracking-[-0.035em] text-ink">
-          {SITE.nameEn.split(" ").map((word, i) => (
-            <motion.span
-              key={word}
-              className="block"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 1.4,
-                ease: [0.16, 1, 0.3, 1],
-                delay: 0.15 + i * 0.12,
-              }}
-            >
-              {word}
-            </motion.span>
+          {[first, rest.join(" ")].map((word, i) => (
+            <span key={word} className="block overflow-hidden pb-[0.07em]">
+              {/* JS を待たずに動き出すよう CSS で動かす（globals.css の .hero-rise）。
+                  Motion の initial にすると、読み込みが遅い端末では文字が出るまで数秒かかっていた */}
+              <span
+                className="hero-rise block"
+                style={{ animationDelay: `${0.1 + i * 0.1}s` }}
+              >
+                {word}
+              </span>
+            </span>
           ))}
         </h1>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.7 }}
+        <div
+          className="mt-8 grid gap-7 md:mt-12 md:grid-cols-[minmax(0,18rem)_minmax(0,30rem)] md:items-start md:gap-16"
         >
-          <p className="mt-9 font-display text-[clamp(0.85rem,2.1vw,1.2rem)] tracking-[0.28em] text-ember uppercase">
-            {SITE.role}
-          </p>
-          {/* 琥珀の細い線。肩書きとキャッチの間を締める */}
-          <span className="mx-auto mt-6 block h-px w-16 bg-ember/50" />
-          <p className="mx-auto mt-6 max-w-md text-[13px] leading-loose text-balance text-ink/70">
-            {UI[locale].tagline}
-          </p>
-        </motion.div>
-      </motion.div>
+          <div className="text-[15px] leading-relaxed">
+            <p className="text-ink">{SITE.nameJa}</p>
+            <p className="font-display text-[17px] font-medium text-lamp">
+              {SITE.role}
+            </p>
+            <p className="text-muted">{SITE.location}</p>
+          </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
-        style={{ opacity }}
-        className="absolute bottom-10 flex flex-col items-center gap-3"
-      >
-        <span className="font-mono text-[9px] tracking-[0.35em] text-ink/45 uppercase">
-          Scroll
-        </span>
-        <span className="relative h-14 w-px overflow-hidden bg-line">
-          {/* 線の中を光が繰り返し降りる */}
-          <motion.span
-            className="absolute inset-x-0 h-5 bg-gradient-to-b from-transparent via-ember to-transparent"
-            animate={{ y: ["-100%", "380%"] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
+          <p className="text-[clamp(1.05rem,1.7vw,1.25rem)] leading-[1.8] text-balance text-ink/90">
+            {t.tagline}
+          </p>
+        </div>
       </motion.div>
     </section>
   );

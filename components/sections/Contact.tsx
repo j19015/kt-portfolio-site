@@ -1,6 +1,6 @@
 "use client";
 
-import Section, { Reveal } from "@/components/ui/Section";
+import Section from "@/components/ui/Section";
 import { useLocale } from "@/components/LocaleProvider";
 import { getData } from "@/lib/career";
 import { UI } from "@/lib/i18n";
@@ -11,51 +11,45 @@ export default function Contact() {
   const data = getData(locale);
 
   return (
-    <Section id="contact" index="08" label="Contact">
-      <Reveal>
-        <p className="mb-12 max-w-lg text-[14px] leading-loose text-ink/70">
-          {UI[locale].contactLead}
-        </p>
-      </Reveal>
+    <Section id="contact" label="Contact" className="pb-16 md:pb-20">
+      <p className="max-w-[32em] text-[clamp(1.05rem,1.5vw,1.2rem)] leading-[1.9] text-ink">
+        {UI[locale].contactLead}
+      </p>
 
-      <ul className="border-t border-line">
-        {data.links.map((link, i) => (
+      <ul className="mt-10 max-w-4xl border-b border-line">
+        {data.links.map((link) => (
           <li key={link.label}>
-            <Reveal delay={Math.min(i, 5) * 0.04}>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="group flex items-center justify-between gap-6 border-b border-line py-5"
-              >
-                <span className="font-display text-[clamp(1.1rem,3vw,1.75rem)] font-medium tracking-tight text-ink/85 transition-colors duration-300 group-hover:text-ember">
-                  {link.label}
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group flex items-baseline justify-between gap-6 border-t border-line py-5"
+            >
+              <span className="font-display text-[clamp(1.5rem,3.4vw,2.4rem)] leading-none font-semibold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-lamp">
+                {link.label}
+              </span>
+              <span className="flex min-w-0 items-baseline gap-3 text-[14px] text-faint">
+                <span className="hidden truncate sm:block">
+                  {link.url.replace(/^https?:\/\/(www\.)?/, "")}
                 </span>
-                <span className="flex items-center gap-4">
-                  <span className="hidden font-mono text-[10.5px] text-faint sm:block">
-                    {link.url.replace(/^https?:\/\/(www\.)?/, "")}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="text-muted transition-all duration-500 group-hover:translate-x-1 group-hover:text-ember"
-                  >
-                    →
-                  </span>
+                <span
+                  aria-hidden
+                  className="text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lamp"
+                >
+                  ↗
                 </span>
-              </a>
-            </Reveal>
+              </span>
+            </a>
           </li>
         ))}
       </ul>
 
-      <Reveal delay={0.2}>
-        <footer className="mt-24 flex flex-col gap-3 border-t border-line pt-8 font-mono text-[10px] tracking-[0.2em] text-faint uppercase sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            © {new Date().getFullYear()} {SITE.nameEn}
-          </span>
-          <span>Built with Next.js · React Three Fiber</span>
-        </footer>
-      </Reveal>
+      <footer className="mt-24 flex flex-col gap-2 text-[13px] text-faint sm:flex-row sm:justify-between">
+        <span>
+          © {new Date().getFullYear()} {SITE.nameEn}
+        </span>
+        <span>Built with Next.js and React Three Fiber</span>
+      </footer>
     </Section>
   );
 }

@@ -1,83 +1,54 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useLocale } from "@/components/LocaleProvider";
+import { UI } from "@/lib/i18n";
 
 /**
  * 全セクション共通の枠。
- * 3Dを背景に見せ続けたいので全面は塗らず、コンテンツ側だけ暗幕をかけて可読性を確保する。
+ *
+ * 広い画面では見出しを左の列に置き、セクションを読み進める間も残す（sticky）。
+ * 本文は右の列にまとめて、1行の長さを日本語で40字前後に収める。
+ *
+ * 背面の3Dは本文の下では暗幕で沈める（globals.css の .section-scrim）。
+ * 以前は暗幕が薄く、スマホでは猫の粒子が本文の上を横切って読めなかった。
+ * 狭い画面ほど暗幕を濃くし、3Dが見えるのはセクションの継ぎ目と、広い画面の右側だけにする。
  */
 export default function Section({
   id,
-  index,
   label,
   children,
   className = "",
 }: {
   id: string;
-  index: string;
   label: string;
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <section id={id} className={`relative py-32 md:py-44 ${className}`}>
-      {/* 左に寄せた暗幕。右側は3Dが素通しで見える */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(100deg, rgba(8,8,12,0.95) 0%, rgba(8,8,12,0.92) 42%, rgba(8,8,12,0.8) 74%, rgba(8,8,12,0.58) 92%, rgba(8,8,12,0.45) 100%)",
-          // 上下端で暗幕を抜く。セクションの継ぎ目に3Dだけが見える帯ができる
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
-        }}
-      />
+  const { locale } = useLocale();
+  const note = UI[locale].sectionNote[id];
+  const headingId = `${id}-heading`;
 
-      <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10">
-        <motion.header
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-15% 0px" }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 flex items-baseline gap-4"
-        >
-          <span className="font-mono text-[10px] tracking-[0.3em] text-ember">
-            {index}
-          </span>
-          <h2 className="font-display text-[clamp(1.6rem,4vw,2.6rem)] font-medium tracking-tight text-ink">
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`relative py-24 md:py-32 ${className}`}
+    >
+      <div aria-hidden className="section-scrim pointer-events-none absolute inset-0" />
+
+      <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-5 md:px-10 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:gap-16">
+        <header className="lg:sticky lg:top-24 lg:self-start">
+          <h2
+            id={headingId}
+            className="font-display text-[clamp(2.25rem,5vw,3.25rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-ink"
+          >
             {label}
           </h2>
-          <span className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
-        </motion.header>
+          {note && <p className="mt-3 text-[14px] text-muted">{note}</p>}
+        </header>
 
-        {children}
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
-  );
-}
-
-/** 下から浮き上がる入場アニメーション。リスト項目に順番に効かせる */
-export function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-12% 0px" }}
-      transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
   );
 }
