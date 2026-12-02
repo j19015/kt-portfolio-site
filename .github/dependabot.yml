@@ -20,6 +20,16 @@ updates:
       # postprocessing 6.39 が three 0.186 未満しか受け付けないので、対応版が出るまで上げない（#20）
       - dependency-name: three
         versions: [">= 0.186.0"]
+      # TypeScript 7 は従来のコンパイラー API を持たず、Next.js の型チェックと typescript-eslint が動かない。
+      # 両方が対応するまで 5 系にとどめる（#31）
+      - dependency-name: typescript
+        versions: [">= 7.0.0"]
+      # eslint-config-next 16 が使う eslint-plugin-import / jsx-a11y / react が ESLint 10 にまだ対応していない（#31）
+      - dependency-name: eslint
+        versions: [">= 10.0.0"]
+      # 型は CI とビルドで使う Node.js 22 にそろえる。Node.js を上げるときに一緒に上げる（#31）
+      - dependency-name: "@types/node"
+        versions: [">= 23.0.0"]
     groups:
       # マイナーとパッチは1本の PR にまとめ、ビルドが通れば自動でマージする
       minor-and-patch:
