@@ -2,7 +2,7 @@
   {
     "name": "kt-portfolio-site",
     "label": "Portfolio",
-    "description": "React Three Fiber の粒子表現をスクロールでくぐり抜ける1枚のランディングページ。粒子の環は経歴1件につき1つ対応していて、data/career.json を1件足せば環も自動で増える。",
+    "description": "React Three Fiber で描いた夜道を、粒子の猫と一緒にスクロールで歩いていく1枚のランディングページ。道に落ちる窓明かりは経歴1件につき1つ対応していて、data/career.json を1件足せば窓明かりも自動で増える。",
     "url": "https://github.com/j19015/kt-portfolio-site",
     "homepage": "https://me.kt-tech.blog",
     "language": "TypeScript",
