@@ -19,7 +19,7 @@
         "外部要因でCIを落とさない。フォントは self-host し、ブログRSSとGitHub APIは取得に失敗しても前回のJSONのままビルドを続行する"
       ],
       "stack": [
-        "Next.js 15",
+        "Next.js 16",
         "React Three Fiber",
         "GLSL",
         "TypeScript",
