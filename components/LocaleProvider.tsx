@@ -59,6 +59,11 @@ export default function LocaleProvider({
         window.localStorage.setItem(LOCALE_KEY, fromUrl);
       } catch {}
     }
+    // layout.tsx のスクリプトが英語版の読み込み中に本文を隠している。
+    // 次の描画で辞書が差し替わってから見せる
+    requestAnimationFrame(() =>
+      document.documentElement.classList.remove("lang-pending"),
+    );
   }, []);
 
   // lang属性はスクリーンリーダーの読み上げと翻訳ツールの判定に効く
