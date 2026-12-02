@@ -6,7 +6,6 @@ import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import NightField, { START_Z, CAMERA_Y, travelFor } from "./NightField";
 import { CAREER_COUNT } from "@/lib/career";
 import { scrollState } from "@/lib/scroll";
-import { markReady } from "@/lib/boot";
 
 /** 床を見下ろす角度。深くすると床が近づいて猫が小さく見える */
 const BASE_PITCH = -0.055;
@@ -51,6 +50,8 @@ function CameraRig({ travel }: { travel: number }) {
 export default function Scene() {
   // 端末性能で粒子数とポストエフェクトを切り替える
   const [quality, setQuality] = useState<"low" | "high" | null>(null);
+  // 初期化が終わったらキャンバスをふわりと出す（globals.css の .canvas-fixed）
+  const [ready, setReady] = useState(false);
 
   // 経歴1件 = 床に落ちた窓明かり1枚。スクロールしきると全部を通り過ぎる長さになる
   const poolCount = CAREER_COUNT;
@@ -59,8 +60,7 @@ export default function Scene() {
   useEffect(() => {
     const mobile = window.innerWidth < 768;
     const cores = navigator.hardwareConcurrency ?? 4;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setQuality(mobile || cores <= 4 || reduced ? "low" : "high");
+    setQuality(mobile || cores <= 4 ? "low" : "high");
   }, []);
 
   const dpr = useMemo<[number, number]>(
@@ -71,7 +71,7 @@ export default function Scene() {
   if (!quality) return null;
 
   return (
-    <div className="canvas-fixed" aria-hidden="true">
+    <div className="canvas-fixed" data-ready={ready} aria-hidden="true">
       <Canvas
         dpr={dpr}
         gl={{
@@ -86,7 +86,7 @@ export default function Scene() {
           near: 0.1,
           far: 320,
         }}
-        onCreated={() => markReady()}
+        onCreated={() => setReady(true)}
       >
         <CameraRig travel={travel} />
         <NightField quality={quality} poolCount={poolCount} />

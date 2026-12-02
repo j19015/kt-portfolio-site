@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { MotionConfig } from "motion/react";
 import {
   scrollState,
   sectionProgress,
@@ -29,7 +30,7 @@ export default function SmoothScroll({
       duration: reduced ? 0 : 1.1,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: !reduced,
-touchMultiplier: 1.6,
+      touchMultiplier: 1.6,
     });
 
     const updateSections = () => {
@@ -64,5 +65,6 @@ touchMultiplier: 1.6,
     };
   }, []);
 
-  return <>{children}</>;
+  // 視差効果を減らす設定の人には、Motion の移動のアニメーションを止める
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

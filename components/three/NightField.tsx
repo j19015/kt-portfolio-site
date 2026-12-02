@@ -44,7 +44,7 @@ export const travelFor = (poolCount: number) => (poolCount - 1) * POOL_GAP + 12;
 const DUST_SPAN = 260;
 
 const COOL = new THREE.Color("#c3d8f2"); // 月明かり
-const WARM = new THREE.Color("#ff9d4d"); // サイトの琥珀。足跡に使う
+const WARM = new THREE.Color("#f3b562"); // サイトの窓明かり（--color-lamp）。足跡に使う
 
 /**
  * 2匹ぶんの設定。歩幅の位相と蛇行をずらして同じ動きにしない。

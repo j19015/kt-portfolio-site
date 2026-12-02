@@ -1,6 +1,6 @@
 "use client";
 
-import Section, { Reveal } from "@/components/ui/Section";
+import Section from "@/components/ui/Section";
 import { useLocale } from "@/components/LocaleProvider";
 import { getData } from "@/lib/career";
 import { UI } from "@/lib/i18n";
@@ -12,47 +12,32 @@ export default function Next() {
   const lead = UI[locale].nextLead;
 
   return (
-    <Section id="next" index="05" label="What's Next">
-      <Reveal>
-        <p className="mb-16 max-w-2xl text-[clamp(1rem,2.2vw,1.35rem)] leading-[1.9] font-medium text-balance text-ink">
-          {/* 3本の柱を貫く一行。ここだけ大きく置いて視線の起点にする */}
-          {lead.pre}
-          <span className="text-ember">{lead.em}</span>
-          {lead.post}
-        </p>
-      </Reveal>
+    <Section id="next" label="What's Next">
+      {/* 3本の柱を貫く一行。ここだけ大きく組んで、このセクションの結論にする */}
+      <p className="max-w-[22em] font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.35] font-semibold tracking-[-0.01em] text-balance text-ink">
+        {lead.pre}
+        {lead.em}
+        {lead.post}
+      </p>
 
-      <ol className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
-        {items.map((item, i) => (
-          <li key={item.no} className="bg-abyss/70 backdrop-blur-sm">
-            <Reveal delay={i * 0.09}>
-              <article className="group relative flex h-full flex-col p-7 transition-colors duration-500 hover:bg-surface/50 md:p-8">
-                {/* 上端の琥珀線。ホバーで左から伸びる */}
-                <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-ember/70 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
-
-                <span className="font-display text-[2.4rem] leading-none font-medium text-line transition-colors duration-500 group-hover:text-ember/45">
-                  {item.no}
-                </span>
-
-                <h3 className="mt-6 font-display text-[1.02rem] leading-snug font-medium tracking-tight text-ink">
-                  {item.title}
-                </h3>
-
-                <p className="mt-4 flex-1 text-[13px] leading-[1.95] text-ink/65">
-                  {item.body}
-                </p>
-              </article>
-            </Reveal>
+      {/* 3本は優先順位のない並びなので、番号は振らない */}
+      <ul className="mt-12 grid max-w-4xl gap-x-10 md:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.no} className="border-t-2 border-lamp/60 pt-5 pb-8">
+            <h3 className="text-[17px] leading-snug font-semibold text-ink">
+              {item.title}
+            </h3>
+            <p className="mt-3 text-[15px] leading-[1.9] text-ink/80">
+              {item.body}
+            </p>
           </li>
         ))}
-      </ol>
+      </ul>
 
       {data.profile.next && (
-        <Reveal delay={0.25}>
-          <p className="mt-12 max-w-2xl border-l border-line pl-6 text-[13px] leading-[2] text-muted">
-            {data.profile.next}
-          </p>
-        </Reveal>
+        <p className="mt-6 max-w-[40em] rounded-2xl bg-night-2/80 p-6 text-[15px] leading-[1.95] text-ink/85 md:p-8">
+          {data.profile.next}
+        </p>
       )}
     </Section>
   );

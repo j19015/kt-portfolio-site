@@ -1,11 +1,15 @@
 "use client";
 
-import Section, { Reveal } from "@/components/ui/Section";
+import Section from "@/components/ui/Section";
 import { useLocale } from "@/components/LocaleProvider";
 import { getData, fmt } from "@/lib/career";
 import { UI } from "@/lib/i18n";
 
-/** 右カラムの各項目。見出しと中身の組を統一した見た目で並べる */
+/**
+ * 項目名と中身の1行。広い画面では項目名を左の細い列に置いて、
+ * 中身の頭を縦に揃える（以前は小さな大文字ラベルが中身の上に乗っていて、
+ * 似た見た目の塊が縦に続き、どこに何があるか探しにくかった）。
+ */
 function Field({
   label,
   children,
@@ -14,11 +18,9 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
-      <dt className="font-mono text-[10px] tracking-[0.25em] text-faint uppercase">
-        {label}
-      </dt>
-      <dd className="mt-1.5 space-y-1 text-ink">{children}</dd>
+    <div className="grid gap-1.5 border-t border-line py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6">
+      <dt className="text-[13px] text-faint sm:pt-px">{label}</dt>
+      <dd className="space-y-2 text-[15px] leading-[1.8] text-ink">{children}</dd>
     </div>
   );
 }
@@ -26,10 +28,10 @@ function Field({
 /** 名称と年月を並べる1行。資格・受賞で共通 */
 function DatedRow({ name, date }: { name: string; date: string | null }) {
   return (
-    <p className="flex items-baseline justify-between gap-3">
+    <p className="flex items-baseline justify-between gap-4">
       <span>{name}</span>
       {date && (
-        <span className="shrink-0 font-mono text-[10px] text-faint">
+        <span className="tnum shrink-0 text-[13px] text-faint">
           {date.replace("-", ".")}
         </span>
       )}
@@ -45,75 +47,67 @@ export default function About() {
   const name = t.name(data.profile.nameJa, data.profile.nameEn);
 
   return (
-    <Section id="about" index="01" label="About">
-      <div className="grid gap-12 md:grid-cols-[1.35fr_1fr] md:gap-16">
-        <Reveal>
-          <p className="max-w-xl text-[15px] leading-[2.05] text-ink/85">
-            {data.profile.summary}
-          </p>
-        </Reveal>
+    <Section id="about" label="About">
+      <p className="max-w-[38em] text-[clamp(1.05rem,1.5vw,1.2rem)] leading-[2] text-ink">
+        {data.profile.summary}
+      </p>
 
-        <Reveal delay={0.12}>
-          <dl className="space-y-6 rounded-r-lg border-l border-line bg-abyss/45 py-2 pl-6 text-[13px] backdrop-blur-[3px]">
-            <Field label="Name">
-              {name.primary}
-              <span className="ml-2 text-muted">/ {name.secondary}</span>
-            </Field>
+      <dl className="mt-14 max-w-3xl border-b border-line">
+        <Field label="Name">
+          {name.primary}
+          <span className="ml-3 text-muted">{name.secondary}</span>
+        </Field>
 
-            <Field label="Based in">{data.profile.location}</Field>
+        <Field label="Based in">{data.profile.location}</Field>
 
-            {data.profile.offHours?.length ? (
-              <Field label="Off hours">
-                {data.profile.offHours.map((line) => (
-                  <p key={line} className="leading-relaxed">
-                    {line}
-                  </p>
-                ))}
-              </Field>
-            ) : null}
+        {data.profile.offHours?.length ? (
+          <Field label="Off hours">
+            {data.profile.offHours.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </Field>
+        ) : null}
 
-            {data.profile.wantToTry?.length ? (
-              <Field label="Want to try">
-                {data.profile.wantToTry.map((line) => (
-                  <p key={line} className="leading-relaxed">
-                    {line}
-                  </p>
-                ))}
-              </Field>
-            ) : null}
+        {data.profile.wantToTry?.length ? (
+          <Field label="Want to try">
+            {data.profile.wantToTry.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </Field>
+        ) : null}
 
-            {data.education.length ? (
-              <Field label="Education">
-                {data.education.map((e) => (
-                  <p key={e.school} className="leading-relaxed">
-                    <span>{e.school}</span>
-                    {e.note && (
-                      <span className="ml-2 text-muted">{t.paren(e.note)}</span>
-                    )}
-                    <span className="mt-0.5 block font-mono text-[10px] text-faint">
-                      {fmt(e.start, locale)} – {fmt(e.end, locale)}
-                    </span>
-                  </p>
-                ))}
-              </Field>
-            ) : null}
+        {data.education.length ? (
+          <Field label="Education">
+            {data.education.map((e) => (
+              <div key={e.school}>
+                <p>
+                  {e.school}
+                  {e.note && (
+                    <span className="text-muted">{t.paren(e.note)}</span>
+                  )}
+                </p>
+                <p className="tnum text-[13px] text-faint">
+                  {fmt(e.start, locale)} – {fmt(e.end, locale)}
+                </p>
+              </div>
+            ))}
+          </Field>
+        ) : null}
 
-            <Field label="Certifications">
-              {data.certifications.map((c) => (
-                <DatedRow key={c.name} name={c.name} date={c.date} />
-              ))}
-            </Field>
+        <Field label="Certifications">
+          {data.certifications.map((c) => (
+            <DatedRow key={c.name} name={c.name} date={c.date} />
+          ))}
+        </Field>
 
-            {data.awards.length ? (
-              <Field label="Awards">
-                {data.awards.map((a) => (
-                  <DatedRow key={a.name} name={a.name} date={a.date} />
-                ))}
-              </Field>
-            ) : null}
-          </dl>
-        </Reveal>
-      </div>
+        {data.awards.length ? (
+          <Field label="Awards">
+            {data.awards.map((a) => (
+              <DatedRow key={a.name} name={a.name} date={a.date} />
+            ))}
+          </Field>
+        ) : null}
+      </dl>
     </Section>
   );
 }
