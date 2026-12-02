@@ -13,10 +13,11 @@
       "thumbnail": "/works/portfolio.webp",
       "thumbnailAlt": "紺の背景の左下に KOKI TAKAHASHI と表示され、右に粒子で描かれた猫が立つポートフォリオのヒーロー画面",
       "role": "個人開発 / 設計・実装・運用",
-      "description": "React Three Fiber の粒子表現をスクロールでくぐり抜ける1枚のランディングページ。粒子の環は経歴1件につき1つ対応していて、data/career.json を1件足せば環も自動で増える。",
+      "description": "React Three Fiber で描いた夜道を、粒子の猫と一緒にスクロールで歩いていく1枚のランディングページ。道に落ちる窓明かりは経歴1件につき1つ対応していて、data/career.json を1件足せば窓明かりも自動で増える。",
       "notes": [
         "スクロール量を React の state に載せず、ミュータブルなオブジェクトを useFrame から直接読んで再レンダリングを起こさずに60fpsを保つ",
-        "外部要因でCIを落とさない。フォントは self-host し、ブログRSSとGitHub APIは取得に失敗しても前回のJSONのままビルドを続行する"
+        "外部要因でCIを落とさない。フォントは self-host し、ブログRSSとGitHub APIは取得に失敗しても前回のJSONのままビルドを続行する",
+        "本文を先に描画し、WebGL はブラウザの手が空いてから（requestIdleCallback）読み込む。モバイルの Total Blocking Time は 4.5秒から 0.17秒に縮んだ。prefers-reduced-motion のときは 3D を出さず、静止した背景にする"
       ],
       "stack": [
         "Next.js 16",

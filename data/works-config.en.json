@@ -3,10 +3,11 @@
   "kt-portfolio-site": {
     "role": "Personal project / design, build, operate",
     "thumbnailAlt": "Portfolio hero screen with KOKI TAKAHASHI in the lower left of a navy background and a cat drawn in particles standing on the right",
-    "description": "A single-page site where scrolling carries you through particle fields rendered with React Three Fiber. There is one ring of particles per career entry, so adding a row to data/career.json adds another ring.",
+    "description": "A single-page site where you scroll along a night road with a cat drawn in particles, rendered with React Three Fiber. Each career entry leaves one pool of window light on the road, so adding a row to data/career.json adds another light.",
     "notes": [
       "Scroll position never enters React state — a mutable object is read straight from useFrame, so nothing re-renders and the scene holds 60fps.",
-      "Nothing external can break the build: the font is self-hosted, and if the blog RSS or the GitHub API fails to respond, the build carries on with the previously fetched JSON."
+      "Nothing external can break the build: the font is self-hosted, and if the blog RSS or the GitHub API fails to respond, the build carries on with the previously fetched JSON.",
+      "Text renders first and WebGL loads only once the browser is idle (requestIdleCallback), which cut mobile Total Blocking Time from 4.5s to 0.17s. With prefers-reduced-motion, the 3D scene is skipped for a still background."
     ]
   },
   "kt-tech.blog": {
