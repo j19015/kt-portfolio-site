@@ -55,8 +55,10 @@ export type CareerData = {
     location: string;
     summary: string;
     next: string;
-    /** About に添える仕事の外の一言。無ければ欄ごと出さない */
-    offHours?: string;
+    /** About に添える仕事の外のこと。1要素1行で、空なら欄ごと出さない */
+    offHours?: string[];
+    /** やってみたいこと。offHours と同じく About の欄になる */
+    wantToTry?: string[];
   };
   career: RawCareerEntry[];
   skills: SkillGroup[];

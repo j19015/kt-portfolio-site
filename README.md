@@ -41,7 +41,8 @@ npm run feeds    # 外部データだけ取り直す
 - 会社名の `（業務委託）` は自動で `CONTRACT` バッジに変換される（`lib/career.ts` の `parseCompany`）
 - 経歴を1件増やすと、床の明かりも1つ増える
 - 「開発で大事にしていること」（Principles セクション）は `principles`。柱4本は `items`、箇条書きは `practices` / `workingStyle`
-- About の「Off hours」欄は `profile.offHours`。消せば欄ごと出なくなる
+- About の「Off hours」「Want to try」欄は `profile.offHours` / `profile.wantToTry`（1要素1行）。空にすれば欄ごと出なくなる
+- Principles と Off hours の文面はブログの About（kt-tech.blog/about）と同じにしている。片方を直したらもう片方も直す
 
 ### 肩書き・キャッチコピー
 
