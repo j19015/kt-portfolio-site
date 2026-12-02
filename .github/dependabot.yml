@@ -1,6 +1,6 @@
 # 依存パッケージと GitHub Actions の更新 PR を毎日 8:00 にまとめて出す（#13）。
 # マイナーとパッチは PR Check の build が通れば automerge ジョブが自動でマージする。
-# メジャーは自動でマージせず、PR を残して朝の報告で知らせる。
+# メジャーも1本の PR にまとめるが、自動ではマージせず PR を残して朝の報告で知らせる。
 #
 # cooldown: 公開から3日たったバージョンだけを提案させる。乗っ取られたパッケージの
 # 新しいバージョンがすぐに自動マージされるのを避けるため。脆弱性の修正（security updates）は
@@ -21,9 +21,12 @@ updates:
       - dependency-name: three
         versions: [">= 0.186.0"]
     groups:
-      # マイナーとパッチは1本の PR にまとめる。メジャーは個別に出て、内容を見て判断する
+      # マイナーとパッチは1本の PR にまとめ、ビルドが通れば自動でマージする
       minor-and-patch:
         update-types: [minor, patch]
+      # メジャーも1本の PR にまとめる。自動ではマージしない（#27）
+      major:
+        update-types: [major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -35,3 +38,5 @@ updates:
     groups:
       actions:
         update-types: [minor, patch]
+      actions-major:
+        update-types: [major]
