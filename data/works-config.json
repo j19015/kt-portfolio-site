@@ -11,7 +11,7 @@
       "homepage": "https://me.kt-tech.blog",
       "repo": "https://github.com/j19015/kt-portfolio-site",
       "thumbnail": "/works/portfolio.webp",
-      "thumbnailAlt": "粒子の環の中央に KOKI TAKAHASHI と表示されたポートフォリオのヒーロー画面",
+      "thumbnailAlt": "紺の背景の左下に KOKI TAKAHASHI と表示され、右に粒子で描かれた猫が立つポートフォリオのヒーロー画面",
       "role": "個人開発 / 設計・実装・運用",
       "description": "React Three Fiber の粒子表現をスクロールでくぐり抜ける1枚のランディングページ。粒子の環は経歴1件につき1つ対応していて、data/career.json を1件足せば環も自動で増える。",
       "notes": [
