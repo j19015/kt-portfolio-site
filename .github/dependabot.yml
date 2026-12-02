@@ -1,0 +1,28 @@
+# 依存パッケージと GitHub Actions の更新 PR を週1回まとめて出す。
+# 脆弱性の修正（security updates）はこの設定と別に、見つかりしだい出る
+# （リポジトリの Settings > Code security で Dependabot alerts / security updates を有効にしておく）。
+# PR 用の CI が無いので、マージ前に手元で `npm run build` と `npm run lint` を回すこと。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    groups:
+      # マイナーとパッチは1本の PR にまとめる。メジャーは個別に出て、内容を見て判断する
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      actions:
+        patterns: ["*"]
