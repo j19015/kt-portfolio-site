@@ -5,6 +5,27 @@
   X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
 # ────────────────────────────────────────────────
 
+# ── セキュリティヘッダー ─────────────────────────
+# 全ページ共通。Cloudflare Pages の _headers は同じパスに当たる複数のルールを
+# すべて足し合わせるので、下の個別ルール（OG画像・キャッシュ）とも併用できる。
+#
+# - HSTS: 一度 https で開いたブラウザに、以後1年は http で接続させない。
+#   サブドメインには広げない（includeSubDomains / preload は付けない）
+# - X-Frame-Options: 他サイトの iframe に入れさせない（クリックジャッキング対策）
+# - Permissions-Policy: このサイトはカメラ・マイク・位置情報を使わない
+# - CSP は Report-Only。Next.js のインラインスクリプトがあるので 'unsafe-inline' が要る。
+#   外部から読み込むものは無い想定だが、Cloudflare 側で解析タグなどを差し込む設定が
+#   有効だと止めてしまうため、まずはブラウザの Console で違反が出ないか確かめてから
+#   Content-Security-Policy に切り替える
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+# ────────────────────────────────────────────────
+
 # OG画像は拡張子なしのパスで出力されるため、MIMEを明示しないと
 # SNS のクローラが画像として認識しない
 /opengraph-image
