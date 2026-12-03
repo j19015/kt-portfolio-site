@@ -15,7 +15,7 @@
     "thumbnailAlt": "Tech blog home page with the headline \"Where technology meets creativity\" above a grid of post cards",
     "description": "A tech blog that uses Notion as a headless CMS. Posts are written in Notion and everything else runs on its own: rendering through markdown-it, OG image generation, sitemap updates. Markdown, KaTeX and Mermaid are supported.",
     "notes": [
-      "Every page is served from the CDN through a Cloudflare Cache Rule with a 7-day TTL. On each deploy, GitHub Actions purges the cache and warms it again.",
+      "Rendered by Next.js on Cloudflare Workers (OpenNext), with responses cached by Workers Caching. On each deploy, GitHub Actions purges the cache and warms it again.",
       "Post thumbnails are generated with the Gemini API, converted to WebP and stored in R2."
     ]
   },
