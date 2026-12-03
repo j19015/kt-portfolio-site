@@ -10,7 +10,7 @@ React Three Fiber の粒子表現の中を、猫の後ろについて歩いて�
 
 | | |
 |---|---|
-| フレームワーク | Next.js 15（App Router / `output: "export"` の完全静的） |
+| フレームワーク | Next.js 16（App Router / `output: "export"` の完全静的） |
 | 3D | React Three Fiber + カスタムGLSLシェーダー |
 | 演出 | Motion（旧 Framer Motion）/ Lenis（慣性スクロール） |
 | スタイル | Tailwind CSS v4 |
