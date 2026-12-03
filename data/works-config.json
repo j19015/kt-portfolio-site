@@ -38,7 +38,7 @@
       "role": "個人開発 / 2023年から運用中",
       "description": "Notion をヘッドレスCMSとして使う技術ブログ。記事は Notion に書くだけで、markdown-it でのレンダリング・OGP画像の生成・サイトマップの更新まで自動で走る。Markdown・KaTeX・Mermaid に対応。",
       "notes": [
-        "Cloudflare の Cache Rule（7日TTL）で全ページをCDNから返す。デプロイのたびに GitHub Actions がキャッシュのパージとウォームまで流す",
+        "Cloudflare Workers 上の Next.js（OpenNext）で描画し、Workers Caching で応答をキャッシュする。デプロイのたびに GitHub Actions がキャッシュのパージとウォームまで流す",
         "記事のアイキャッチは Gemini API で自動生成し、WebP に変換して R2 に置いている"
       ],
       "stack": [
@@ -47,7 +47,7 @@
         "TypeScript",
         "Notion API",
         "Tailwind CSS",
-        "Cloudflare Pages",
+        "Cloudflare Workers",
         "R2"
       ]
     },
