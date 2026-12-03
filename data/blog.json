@@ -1,5 +1,11 @@
 [
   {
+    "title": "【設計】一度やめた Cloudflare Workers に、もう一度ブログを移した",
+    "url": "https://kt-tech.blog/blogs/cloudflare-pages-to-workers-again",
+    "date": "2026-12-03",
+    "description": "2026年3月に TTFB が遅くて Pages に戻したブログを、next-on-pages の非推奨化を受けてもう一度 Workers（OpenNext）に移しました。前回と何を変えたか、移してどうだったかをまとめます。"
+  },
+  {
     "title": "【ブログ改善】AI に毎朝ブログを点検してもらって、1週間で Issue→PR を12本回した話",
     "url": "https://kt-tech.blog/blogs/blog-improvement-ai-issue-pr-week1",
     "date": "2026-12-02",
@@ -28,11 +34,5 @@
     "url": "https://kt-tech.blog/blogs/notion-ci-reading-time-writeback",
     "date": "2026-11-10",
     "description": "Notion を CMS にしているこのブログで、一覧の「N分で読める」が一度も出ていなかったのを直しました。デプロイ前に CI が本文を読んで、読了時間と本文が変わった日時を Notion のプロパティに書き戻す仕組みと、変更のない記事まで読み直していた不具合の話をまとめています。"
-  },
-  {
-    "title": "【1Password】.env.local をやめて op run で秘密情報を渡すようにした",
-    "url": "https://kt-tech.blog/blogs/env-local-to-1password",
-    "date": "2026-11-10",
-    "description": "ローカルの .env.local と .dev.vars に平文で置いていた秘密情報を 1Password に移して、op run で実行時にだけ渡すようにしました。.env.op の書き方、スクリプト側の対応、値を画面に出さずに移行した手順をまとめています。"
   }
 ]
