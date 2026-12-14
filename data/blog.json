@@ -1,5 +1,11 @@
 [
   {
+    "title": "【Cloudflare】猫ブログの画像が遅かったので、R2 を米国東部から APAC に移した",
+    "url": "https://kt-tech.blog/blogs/uchinoko-day-r2-apac-pinterest",
+    "date": "2026-12-13",
+    "description": "猫ブログ uchinoko.day の写真が初回だけ遅い原因を測ったら、R2 のバケットが米国東部にありました。APAC の新しいバケットへ移した手順と、同じ日に進めた Pinterest とのつなぎ込みをまとめます。"
+  },
+  {
     "title": "Pages から Workers に移したので、README の構成図を描き直した",
     "url": "https://kt-tech.blog/blogs/stack-diagram-redraw-after-workers",
     "date": "2026-12-12",
@@ -28,11 +34,5 @@
     "url": "https://kt-tech.blog/blogs/herdr-mobile-tailscale-ssh",
     "date": "2026-11-10",
     "description": "Herdr 公式のスマホアプリ（iPhone）から、Tailscale 経由で Mac の herdr-core に SSH でつないだ記録です。「Connect a machine」に何を入れるか、Tailscale の ACL を端末ごとに絞る書き方、パスワードログインを Tailscale 経由だけに限る ssh"
-  },
-  {
-    "title": "【Notion】インテグレーションを読み取り用と書き込み用に分けたら、空の Secret で同期が成功していた",
-    "url": "https://kt-tech.blog/blogs/notion-integration-read-write-split",
-    "date": "2026-11-10",
-    "description": "ブログの本番と CI で同じ Notion トークンを使っていて、本番が書き込みもできる状態になっていたので、インテグレーションを読み取り用と書き込み用に分けました。新しい Secret が入っていないのにフォールバックのせいで同期が成功して気づけなかった話と、last_edited_by でどのトークンが書いたかを確"
   }
 ]
