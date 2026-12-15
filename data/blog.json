@@ -1,38 +1,38 @@
 [
   {
-    "title": "【Cloudflare】猫ブログの画像が遅かったので、R2 を米国東部から APAC に移した",
-    "url": "https://kt-tech.blog/blogs/uchinoko-day-r2-apac-pinterest",
-    "date": "2026-12-13",
-    "description": "猫ブログ uchinoko.day の写真が初回だけ遅い原因を測ったら、R2 のバケットが米国東部にありました。APAC の新しいバケットへ移した手順と、同じ日に進めた Pinterest とのつなぎ込みをまとめます。"
+    "title": "【LGTMKit 開発記 #1】LGTM 画像サービスを Claude と 1 日で公開した。全体像と、似たサービスとの違い",
+    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-01-overview",
+    "date": "2026-12-14",
+    "description": "LGTM 画像をサイト・Chrome 拡張・AI のどこからでも貼れる LGTMKit を、Claude と 1 日で公開しました。全体像と、似たサービスとの違いを書きます。"
   },
   {
-    "title": "Pages から Workers に移したので、README の構成図を描き直した",
-    "url": "https://kt-tech.blog/blogs/stack-diagram-redraw-after-workers",
-    "date": "2026-12-12",
-    "description": "ブログの配信を Cloudflare Pages から Workers に移したので、stack-diagram で描いた README の構成図を描き直しました。移行前後の図と、直したところ、見落としていたところをまとめます。"
+    "title": "【LGTMKit 開発記 #2】Cloudflare だけで作る構成と、Openverse の 429",
+    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-02-cloudflare-stack",
+    "date": "2026-12-14",
+    "description": "Void・D1・R2・Images binding で、Cloudflare だけで LGTM 画像のサービスを作りました。Openverse の 429 で Wikimedia Commons に切り替えた経緯も書きます。"
   },
   {
-    "title": "【実装】herdr app の mod をエージェントに書かせる — 公式ガイドの頼み方とギャラリーの使い方",
-    "url": "https://kt-tech.blog/blogs/herdr-app-mod-by-agent",
-    "date": "2026-12-12",
-    "description": "herdr app の mod は、エージェントに公式の説明書を読ませて頼むのが公式のやり方です。頼み方の例、エージェントが守る決まり、ギャラリーの mod を入れる前に見るところ、自分の mod を公開する方法をまとめました。"
+    "title": "【LGTMKit 開発記 #3】GitHub ログインと Workers AI で、誰でも投稿できるようにする",
+    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-03-upload-and-moderation",
+    "date": "2026-12-14",
+    "description": "GitHub ログインで画像を投稿できるようにし、Workers AI の Clef で投稿画像を確率としきい値でチェックする仕組みを作りました。"
   },
   {
-    "title": "【設計】一度やめた Cloudflare Workers に、もう一度ブログを移した",
-    "url": "https://kt-tech.blog/blogs/cloudflare-pages-to-workers-again",
-    "date": "2026-12-03",
-    "description": "2026年3月に TTFB が遅くて Pages に戻したブログを、next-on-pages の非推奨化を受けてもう一度 Workers（OpenNext）に移しました。前回と何を変えたか、移してどうだったかをまとめます。"
+    "title": "【LGTMKit 開発記 #4】GitHub のコメント欄に LGTM ボタンを出す Chrome 拡張",
+    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-04-chrome-extension",
+    "date": "2026-12-14",
+    "description": "GitHub のコメント欄から LGTM 画像を貼れる Chrome 拡張を、最小の権限で作りました。ストアへの提出を GitHub Actions で鍵なしにした方法も書きます。"
   },
   {
-    "title": "【ブログ改善】AI に毎朝ブログを点検してもらって、1週間で Issue→PR を12本回した話",
-    "url": "https://kt-tech.blog/blogs/blog-improvement-ai-issue-pr-week1",
-    "date": "2026-12-02",
-    "description": "このブログの改善を、AI に毎朝点検してもらって Issue→PR で回すようにしてみました。1週間で Issue 36件を立てて PR 12本をマージし、Search Console で見つかったインデックスの問題、スマホの読みやすさ、トップと記事ページの構成、表示速度の測り方までを直した内容をまとめています。"
+    "title": "【LGTMKit 開発記 #5】AI のレビューにも LGTM 画像を。MCP サーバーと API",
+    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-05-mcp-and-api",
+    "date": "2026-12-14",
+    "description": "AI エージェントが PR を承認するときに LGTM 画像を添えられる MCP サーバーを、Cloudflare Workers の無料枠で作りました。"
   },
   {
-    "title": "【Herdr】スマホアプリから Mac に入る — Tailscale の ACL と sshd を絞ってからつなぐ",
-    "url": "https://kt-tech.blog/blogs/herdr-mobile-tailscale-ssh",
-    "date": "2026-11-10",
-    "description": "Herdr 公式のスマホアプリ（iPhone）から、Tailscale 経由で Mac の herdr-core に SSH でつないだ記録です。「Connect a machine」に何を入れるか、Tailscale の ACL を端末ごとに絞る書き方、パスワードログインを Tailscale 経由だけに限る ssh"
+    "title": "【LGTMKit 開発記 #6】無料枠で回す。キャッシュと D1 の読み取り行数",
+    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-06-free-tier",
+    "date": "2026-12-14",
+    "description": "Cloudflare の無料枠で LGTMKit を回すために、Cache API、D1 の読み取り行数の削減、API の回数の制限を入れました。66 行の読み取りを 2 行にした SQL も紹介します。"
   }
 ]
