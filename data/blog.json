@@ -1,5 +1,11 @@
 [
   {
+    "title": "【ブログ改善】毎朝のブログ改善を AI に任せた3週間。Issue 82件・PR 70本で何が変わったか",
+    "url": "https://kt-tech.blog/blogs/blog-improvement-ai-3weeks",
+    "date": "2026-12-20",
+    "description": "このブログの改善を AI に毎朝任せて3週間たちました。Issue 82件と PR 70本のなかから、Workers への移行、記事ページの表示速度の改善、Dependabot の自動マージで本番を落とした失敗、Lighthouse で見た数字の変化をまとめます。"
+  },
+  {
     "title": "【LGTMKit 開発記 #1】LGTM 画像サービスを Claude と 1 日で公開した。全体像と、似たサービスとの違い",
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-01-overview",
     "date": "2026-12-14",
@@ -28,11 +34,5 @@
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-05-mcp-and-api",
     "date": "2026-12-14",
     "description": "AI エージェントが PR を承認するときに LGTM 画像を添えられる MCP サーバーを、Cloudflare Workers の無料枠で作りました。"
-  },
-  {
-    "title": "【LGTMKit 開発記 #6】無料枠で回す。キャッシュと D1 の読み取り行数",
-    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-06-free-tier",
-    "date": "2026-12-14",
-    "description": "Cloudflare の無料枠で LGTMKit を回すために、Cache API、D1 の読み取り行数の削減、API の回数の制限を入れました。66 行の読み取りを 2 行にした SQL も紹介します。"
   }
 ]
