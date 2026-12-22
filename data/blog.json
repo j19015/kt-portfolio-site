@@ -1,6 +1,6 @@
 [
   {
-    "title": "【ブログ改善】毎朝のブログ改善を AI に任せた3週間。Issue 82件・PR 70本で何が変わったか",
+    "title": "【ブログ改善】AI に毎朝任せた3週間で Issue 82件・PR 70本",
     "url": "https://kt-tech.blog/blogs/blog-improvement-ai-3weeks",
     "date": "2026-12-20",
     "description": "このブログの改善を AI に毎朝任せて3週間たちました。Issue 82件と PR 70本のなかから、Workers への移行、記事ページの表示速度の改善、Dependabot の自動マージで本番を落とした失敗、Lighthouse で見た数字の変化をまとめます。"
