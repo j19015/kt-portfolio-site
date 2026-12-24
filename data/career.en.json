@@ -17,8 +17,8 @@
   "career": {
     "KDDIアジャイル開発センター株式会社|2026-07": {
       "company": "KDDI Agile Development Center",
-      "role": "Tech Lead",
-      "description": "Tech lead of a roughly ten-person development project, building a new product with scrum. I set up a monorepo from scratch — a React / TypeScript / Vite SPA with a Python (FastAPI) and MongoDB backend — and made the conventions enforceable by configuration rather than prose, for example encoding the direction of dependencies (app → features → shared) as ESLint rules. I also built CI that only inspects the components that actually changed, and consolidated the guidelines for AI agents into a single AGENTS.md so the same rules apply whichever tool is used. In roughly the first month and a half I landed over 200 commits and launched three new services."
+      "role": "Leading the technical side",
+      "description": "I lead the technical side of a roughly ten-person development team — design, code review and development infrastructure — while building a new product with scrum. I set up a monorepo from scratch — a React / TypeScript / Vite SPA with a Python (FastAPI) and MongoDB backend — and made the conventions enforceable by configuration rather than prose, for example encoding the direction of dependencies (app → features → shared) as ESLint rules. I also built CI that only inspects the components that actually changed, and consolidated the guidelines for AI agents into a single AGENTS.md so the same rules apply whichever tool is used. In roughly the first month and a half I landed over 200 commits and launched three new services."
     },
     "株式会社エムニ（業務委託）|2025-12": {
       "company": "Emuni",
