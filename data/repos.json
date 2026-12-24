@@ -1,5 +1,28 @@
 [
   {
+    "name": "lgtmkit",
+    "label": "lgtmkit",
+    "description": "コードレビューで使う LGTM 画像を、クリック1回で Markdown としてコピーできるサービス。登録なしで使え、Web サイトのほかに Chrome 拡張・MCP サーバー・GitHub Action・API からも使える。",
+    "url": "https://github.com/j19015/lgtmkit",
+    "homepage": "https://lgtmkit.com",
+    "language": "TypeScript",
+    "stars": 2,
+    "topics": [
+      "chrome-extension",
+      "cloudflare-workers",
+      "code-review",
+      "github",
+      "hono",
+      "lgtm",
+      "mcp",
+      "mcp-server",
+      "pull-requests",
+      "react",
+      "wikimedia-commons"
+    ],
+    "updatedAt": "2026-12-23"
+  },
+  {
     "name": "kt-portfolio-site",
     "label": "Portfolio",
     "description": "React Three Fiber で描いた夜道を、粒子の猫と一緒にスクロールで歩いていく1枚のランディングページ。道に落ちる窓明かりは経歴1件につき1つ対応していて、data/career.json を1件足せば窓明かりも自動で増える。",
@@ -19,6 +42,6 @@
     "language": "TypeScript",
     "stars": 0,
     "topics": [],
-    "updatedAt": "2026-12-23"
+    "updatedAt": "2026-12-24"
   }
 ]
