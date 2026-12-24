@@ -29,5 +29,25 @@
       "A team of three shipped to production in about two months, and we have kept adding features monthly, working through 500+ issues and PRs together since.",
       "For the memory feature, conversations are folded into a single diary entry per day before being embedded with pgvector, so past context can be pulled back in through RAG."
     ]
+  },
+  "pawlulu": {
+    "role": "Personal project / invite-only beta, pre-registration open",
+    "thumbnailAlt": "The pawlulu landing page: a headline about sharing your pet's best photo of the day above a phone screen showing a cat",
+    "description": "A photo-sharing app just for dogs and cats. Owners post their pet's best shot of the day, and when someone taps a stamp, that pet's own voice plays. Posts rotate out after 24 hours, and only the owner can see how many stamps they received.",
+    "notes": [
+      "Business rules and use cases live in packages that don't depend on Cloudflare or React, and importing an outer-layer library from an inner layer is a lint error.",
+      "Workers AI checks that each posted photo actually shows a dog or a cat, and suggests matching tags.",
+      "Location data is stripped from photos on the server before they are stored."
+    ]
+  },
+  "lgtmkit": {
+    "role": "Personal project / open source (MIT)",
+    "thumbnailAlt": "The lgtmkit home page: a gallery of animal photos overlaid with words such as LGTM and SHIP IT",
+    "description": "A service for copying LGTM images for code review as Markdown in one click. No sign-up needed, and it also works through a Chrome extension, an MCP server, a GitHub Action and an API.",
+    "notes": [
+      "An MCP server lets AI agents such as Claude Code and Codex attach an image when they approve a pull request.",
+      "Photos are limited to CC0, public domain and CC BY works from Wikimedia Commons, and the copied Markdown always links to a page crediting the author and license.",
+      "Images submitted by users go live only after an automated check with Workers AI and a human review."
+    ]
   }
 }

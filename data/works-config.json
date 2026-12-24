@@ -2,6 +2,8 @@
   "_comment": "見せたい作品をここに並べる。この順で表示され、ここに無いものは出ない。GitHubから取れるのはURLと更新日だけなので、見せ方（サムネイル・技術スタック・工夫した点）はこのファイルに書く",
   "feature": [
     "anoni",
+    "pawlulu",
+    "lgtmkit",
     "kt-portfolio-site",
     "kt-tech.blog"
   ],
@@ -76,6 +78,57 @@
         "Tailwind CSS",
         "Cloudflare Workers",
         "Bun"
+      ]
+    },
+    "pawlulu": {
+      "label": "pawlulu",
+      "homepage": "https://pawlulu.app",
+      "repo": "",
+      "thumbnail": "/works/pawlulu.webp",
+      "thumbnailAlt": "pawlulu の紹介ページ。「今日のうちの子を、いちばんの一枚で。」の見出しと、猫の写真が表示されたスマートフォンの画面",
+      "role": "個人開発 / 招待制のβ版・事前登録を受付中",
+      "description": "犬と猫だけの写真共有アプリ。その日いちばんの一枚を投稿し、見た人がスタンプを押すと、その子の鳴き声が鳴る。投稿は24時間で入れ替わり、もらったスタンプの数は飼い主にだけ見える。",
+      "notes": [
+        "業務ルールとユースケースを Cloudflare や React に依存しないパッケージに分け、内側の層から外側のライブラリを import すると lint エラーになるようにしている",
+        "投稿された写真に犬か猫が写っているかを Workers AI で判定し、内容に合うタグも提案する",
+        "写真の位置情報は、保存する前にサーバー側で取り除く"
+      ],
+      "stack": [
+        "TypeScript",
+        "React Router v8",
+        "Hono",
+        "Drizzle ORM",
+        "Cloudflare Workers",
+        "D1",
+        "R2",
+        "Workers AI",
+        "Playwright"
+      ]
+    },
+    "lgtmkit": {
+      "label": "lgtmkit",
+      "homepage": "https://lgtmkit.com",
+      "repo": "https://github.com/j19015/lgtmkit",
+      "thumbnail": "/works/lgtmkit.webp",
+      "thumbnailAlt": "lgtmkit のトップページ。「LGTM 画像を、PR にそのまま。」の見出しの下に、動物の写真に LGTM や SHIP IT の文字を重ねた画像が並ぶ",
+      "role": "個人開発 / オープンソース（MIT）",
+      "description": "コードレビューで使う LGTM 画像を、クリック1回で Markdown としてコピーできるサービス。登録なしで使え、Web サイトのほかに Chrome 拡張・MCP サーバー・GitHub Action・API からも使える。",
+      "notes": [
+        "MCP サーバーを用意し、Claude Code や Codex などの AI エージェントが PR を承認するときにも画像を添えられるようにした",
+        "写真は Wikimedia Commons の CC0・パブリックドメイン・CC BY の作品に絞り、コピーした Markdown から作者とライセンスを載せたページへ必ずたどれるようにしている",
+        "利用者が投稿した画像は、Workers AI での自動チェックと人の確認を経てから公開する"
+      ],
+      "stack": [
+        "TypeScript",
+        "React 19",
+        "Hono",
+        "Void",
+        "Cloudflare Workers",
+        "D1",
+        "R2",
+        "Workers AI",
+        "MCP",
+        "Chrome Extension"
       ]
     }
   }
