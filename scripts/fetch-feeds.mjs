@@ -12,7 +12,12 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "data");
 
-const BLOG_FEED = "https://kt-tech.blog/feed.xml";
+/** Writing 欄に並べるフィード。source は画面に出す掲載元の名前 */
+const FEEDS = [
+  { source: "kt-tech.blog", url: "https://kt-tech.blog/feed.xml", limit: 6 },
+  // Qiita のフィードに載るのは最新4件まで
+  { source: "Qiita", url: "https://qiita.com/takakou/feed.atom", limit: 4 },
+];
 const GH_USER = "j19015";
 const TIMEOUT = 12000;
 
@@ -50,6 +55,13 @@ function tag(block, name) {
     .trim();
 }
 
+/** 日本時間での日付。UTCのまま切ると、朝9時前に公開した記事が前日になる */
+function jstDate(value) {
+  return new Date(new Date(value).getTime() + 9 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+}
+
 /** RSS 2.0 と Atom の両方を受け付ける */
 function parseFeed(xml) {
   const isAtom = /<feed[\s>]/i.test(xml);
@@ -68,7 +80,7 @@ function parseFeed(xml) {
       return {
         title: tag(b, "title"),
         url: link,
-        date: date ? new Date(date).toISOString().slice(0, 10) : null,
+        date: date ? jstDate(date) : null,
         description: (tag(b, "description") ?? tag(b, "summary") ?? "").slice(0, 160),
       };
     })
@@ -76,9 +88,30 @@ function parseFeed(xml) {
 }
 
 async function fetchBlog() {
-  const xml = await get(BLOG_FEED);
-  const posts = parseFeed(xml).slice(0, 6);
-  if (posts.length === 0) throw new Error("フィードは取れたが記事0件");
+  const previous = JSON.parse(
+    await readFile(path.join(DATA, "blog.json"), "utf8").catch(() => "[]"),
+  );
+
+  // 片方の取得に失敗しても、もう片方の更新は止めない。失敗した側は前回の記事を残す
+  const lists = await Promise.all(
+    FEEDS.map(async ({ source, url, limit }) => {
+      try {
+        const posts = parseFeed(await get(url)).slice(0, limit);
+        if (posts.length === 0) throw new Error("フィードは取れたが記事0件");
+        return posts.map((p) => ({ ...p, source }));
+      } catch (e) {
+        const kept = previous.filter((p) => p.source === source);
+        log(`✗ ${source}: 取得失敗 (${e.message}) — 前回の ${kept.length} 件を維持`);
+        return kept;
+      }
+    }),
+  );
+
+  // 同じ日付の記事は、フィードの並びのままにする（sort は安定ソート）
+  const posts = lists
+    .flat()
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+  if (posts.length === 0) throw new Error("どのフィードからも記事が取れなかった");
   return posts;
 }
 

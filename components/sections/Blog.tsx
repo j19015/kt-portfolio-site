@@ -36,9 +36,9 @@ export default function Blog() {
                       {subtitle}
                     </p>
                   )}
-                  {category && (
-                    <p className="mt-2 text-[13px] text-moon/80">{category}</p>
-                  )}
+                  <p className="mt-2 text-[13px] text-moon/80">
+                    {category ? `${post.source} · ${category}` : post.source}
+                  </p>
                 </div>
               </a>
             </li>
