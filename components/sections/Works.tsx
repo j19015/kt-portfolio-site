@@ -149,7 +149,7 @@ export default function Works() {
                       className="relative z-10 text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-lamp"
                     >
                       {t.repository}
-                      <span aria-hidden className="ml-1">↗</span>
+                      <span aria-hidden className="ml-1 inline-block">↗</span>
                     </a>
                   )}
                   {work.updatedAt && (
@@ -168,10 +168,10 @@ export default function Works() {
         href="https://github.com/j19015"
         target="_blank"
         rel="noreferrer noopener"
-        className="mt-10 inline-flex items-center gap-1 text-[15px] font-medium text-ink underline decoration-lamp/60 underline-offset-[6px] transition-colors hover:text-lamp"
+        className="mt-10 inline-block text-[15px] font-medium text-ink underline decoration-lamp/60 underline-offset-[6px] transition-colors hover:text-lamp"
       >
         {t.allOnGithub}
-        <span aria-hidden>↗</span>
+        <span aria-hidden className="ml-1 inline-block">↗</span>
       </a>
     </Section>
   );

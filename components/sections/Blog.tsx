@@ -50,10 +50,10 @@ export default function Blog() {
         href={SITE.links.blog}
         target="_blank"
         rel="noreferrer noopener"
-        className="mt-10 inline-flex items-center gap-1 text-[15px] font-medium text-ink underline decoration-lamp/60 underline-offset-[6px] transition-colors hover:text-lamp"
+        className="mt-10 inline-block text-[15px] font-medium text-ink underline decoration-lamp/60 underline-offset-[6px] transition-colors hover:text-lamp"
       >
         {UI[locale].readMore}
-        <span aria-hidden>↗</span>
+        <span aria-hidden className="ml-1 inline-block">↗</span>
       </a>
     </Section>
   );
