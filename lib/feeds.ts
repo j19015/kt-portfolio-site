@@ -6,6 +6,8 @@ export type Post = {
   url: string;
   date: string | null;
   description: string;
+  /** 掲載元（kt-tech.blog / Qiita） */
+  source: string;
 };
 
 export type Repo = {

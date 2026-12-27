@@ -84,7 +84,7 @@ npm run feeds    # 外部データだけ取り直す
 
 `npm run build` の前に `scripts/fetch-feeds.mjs` が走り、次の2つを取得して `data/` に保存する。
 
-1. ブログ記事 — `https://kt-tech.blog/feed.xml`（RSS/Atom両対応）
+1. ブログ記事 — `https://kt-tech.blog/feed.xml` と `https://qiita.com/takakou/feed.atom`（RSS/Atom両対応。片方が落ちても、もう片方は更新する）
 2. GitHubリポジトリ — GitHub REST API
 
 **取得に失敗してもビルドは止まらない。** 前回取得したJSONをそのまま使って続行する

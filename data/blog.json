@@ -1,38 +1,72 @@
 [
   {
+    "title": "【喧嘩なし】妻がPO、Claudeが開発、私は判断と基盤構築とお財布。夫婦でゆるゆるアプリ開発",
+    "url": "https://qiita.com/takakou/items/31e136988e9542fc36a6",
+    "date": "2026-12-24",
+    "description": "",
+    "source": "Qiita"
+  },
+  {
     "title": "【ブログ改善】AI に毎朝任せた3週間で Issue 82件・PR 70本",
     "url": "https://kt-tech.blog/blogs/blog-improvement-ai-3weeks",
     "date": "2026-12-20",
-    "description": "このブログの改善を AI に毎朝任せて3週間たちました。Issue 82件と PR 70本のなかから、Workers への移行、記事ページの表示速度の改善、Dependabot の自動マージで本番を落とした失敗、Lighthouse で見た数字の変化をまとめます。"
+    "description": "このブログの改善を AI に毎朝任せて3週間たちました。Issue 82件と PR 70本のなかから、Workers への移行、記事ページの表示速度の改善、Dependabot の自動マージで本番を落とした失敗、Lighthouse で見た数字の変化をまとめます。",
+    "source": "kt-tech.blog"
+  },
+  {
+    "title": "LGTM 画像でチームのレビューを盛り上げたくて「LGTMKit」を作った",
+    "url": "https://qiita.com/takakou/items/a85cfd51a4140bce38c9",
+    "date": "2026-12-16",
+    "description": "",
+    "source": "Qiita"
   },
   {
     "title": "【LGTMKit 開発記 #1】LGTM 画像サービスを Claude と 1 日で公開した。全体像と、似たサービスとの違い",
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-01-overview",
     "date": "2026-12-14",
-    "description": "LGTM 画像をサイト・Chrome 拡張・AI のどこからでも貼れる LGTMKit を、Claude と 1 日で公開しました。全体像と、似たサービスとの違いを書きます。"
+    "description": "LGTM 画像をサイト・Chrome 拡張・AI のどこからでも貼れる LGTMKit を、Claude と 1 日で公開しました。全体像と、似たサービスとの違いを書きます。",
+    "source": "kt-tech.blog"
   },
   {
     "title": "【LGTMKit 開発記 #2】Cloudflare だけで作る構成と、Openverse の 429",
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-02-cloudflare-stack",
     "date": "2026-12-14",
-    "description": "Void・D1・R2・Images binding で、Cloudflare だけで LGTM 画像のサービスを作りました。Openverse の 429 で Wikimedia Commons に切り替えた経緯も書きます。"
+    "description": "Void・D1・R2・Images binding で、Cloudflare だけで LGTM 画像のサービスを作りました。Openverse の 429 で Wikimedia Commons に切り替えた経緯も書きます。",
+    "source": "kt-tech.blog"
   },
   {
     "title": "【LGTMKit 開発記 #3】GitHub ログインと Workers AI で、誰でも投稿できるようにする",
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-03-upload-and-moderation",
     "date": "2026-12-14",
-    "description": "GitHub ログインで画像を投稿できるようにし、Workers AI の Clef で投稿画像を確率としきい値でチェックする仕組みを作りました。"
+    "description": "GitHub ログインで画像を投稿できるようにし、Workers AI の Clef で投稿画像を確率としきい値でチェックする仕組みを作りました。",
+    "source": "kt-tech.blog"
   },
   {
     "title": "【LGTMKit 開発記 #4】GitHub のコメント欄に LGTM ボタンを出す Chrome 拡張",
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-04-chrome-extension",
     "date": "2026-12-14",
-    "description": "GitHub のコメント欄から LGTM 画像を貼れる Chrome 拡張を、最小の権限で作りました。ストアへの提出を GitHub Actions で鍵なしにした方法も書きます。"
+    "description": "GitHub のコメント欄から LGTM 画像を貼れる Chrome 拡張を、最小の権限で作りました。ストアへの提出を GitHub Actions で鍵なしにした方法も書きます。",
+    "source": "kt-tech.blog"
   },
   {
     "title": "【LGTMKit 開発記 #5】AI のレビューにも LGTM 画像を。MCP サーバーと API",
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-05-mcp-and-api",
     "date": "2026-12-14",
-    "description": "AI エージェントが PR を承認するときに LGTM 画像を添えられる MCP サーバーを、Cloudflare Workers の無料枠で作りました。"
+    "description": "AI エージェントが PR を承認するときに LGTM 画像を添えられる MCP サーバーを、Cloudflare Workers の無料枠で作りました。",
+    "source": "kt-tech.blog"
+  },
+  {
+    "title": "【Claude Code】Remote Controlをサーバーモードで動かして、セッションごとにworktreeを分けてみた",
+    "url": "https://qiita.com/takakou/items/e6141cedfb07c951279c",
+    "date": "2026-12-06",
+    "description": "",
+    "source": "Qiita"
+  },
+  {
+    "title": "【Claude Code】プロジェクトごとに別アカウントで使い分けたい（CLAUDE_CONFIG_DIR × zshで自動切替）",
+    "url": "https://qiita.com/takakou/items/c19ca86248f6bdf6d6fc",
+    "date": "2026-12-06",
+    "description": "",
+    "source": "Qiita"
   }
 ]
