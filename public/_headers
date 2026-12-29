@@ -13,17 +13,20 @@
 #   サブドメインには広げない（includeSubDomains / preload は付けない）
 # - X-Frame-Options: 他サイトの iframe に入れさせない（クリックジャッキング対策）
 # - Permissions-Policy: このサイトはカメラ・マイク・位置情報を使わない
-# - CSP は Report-Only。Next.js のインラインスクリプトがあるので 'unsafe-inline' が要る。
-#   外部から読み込むものは無い想定だが、Cloudflare 側で解析タグなどを差し込む設定が
-#   有効だと止めてしまうため、まずはブラウザの Console で違反が出ないか確かめてから
-#   Content-Security-Policy に切り替える
+# - CSP は強制している。ここに無い配信元のスクリプト・通信・画像はブラウザが止めるので、
+#   外部のものを読み込むときはここにも足す。
+#   Next.js のインラインスクリプトがあるので 'unsafe-inline' が要る。
+#   static.cloudflareinsights.com は Cloudflare Web Analytics の計測スクリプトで、
+#   コードには無く、kt-tech.blog ゾーンの自動挿入の設定で Cloudflare が HTML に差し込む。
+#   計測の送信先は同じドメインの /cdn-cgi/rum なので、connect-src は 'self' で足りる。
+#   正しい表示が止まったら、キー名を Content-Security-Policy-Report-Only に戻せば止まらなくなる
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 # ────────────────────────────────────────────────
 
 # OG画像は拡張子なしのパスで出力されるため、MIMEを明示しないと
