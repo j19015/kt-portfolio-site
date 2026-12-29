@@ -1,5 +1,12 @@
 [
   {
+    "title": "【Claude Code】外部スキルを入れる前の点検手順。導入元の確かめ方と同梱スクリプトの読み方",
+    "url": "https://kt-tech.blog/blogs/claude-code-skill-inspection",
+    "date": "2026-12-29",
+    "description": "skills.sh で人気スキルの偽物が上位に並んだ件を受けて、Claude Code に外部スキルを入れる前の点検手順をまとめました。導入元の確かめ方、SKILL.md と同梱スクリプトの読み方、入れたあとの確認まで、コマンド付きで説明します。",
+    "source": "kt-tech.blog"
+  },
+  {
     "title": "【GitHub CLI】CI 待ちを gh run watch から gh event listen に変えられるか試してみた",
     "url": "https://kt-tech.blog/blogs/gh-event-listen-vs-run-watch",
     "date": "2026-12-28",
@@ -46,13 +53,6 @@
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-03-upload-and-moderation",
     "date": "2026-12-14",
     "description": "GitHub ログインで画像を投稿できるようにし、Workers AI の Clef で投稿画像を確率としきい値でチェックする仕組みを作りました。",
-    "source": "kt-tech.blog"
-  },
-  {
-    "title": "【LGTMKit 開発記 #4】GitHub のコメント欄に LGTM ボタンを出す Chrome 拡張",
-    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-04-chrome-extension",
-    "date": "2026-12-14",
-    "description": "GitHub のコメント欄から LGTM 画像を貼れる Chrome 拡張を、最小の権限で作りました。ストアへの提出を GitHub Actions で鍵なしにした方法も書きます。",
     "source": "kt-tech.blog"
   },
   {
