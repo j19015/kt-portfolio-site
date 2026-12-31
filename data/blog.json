@@ -1,5 +1,12 @@
 [
   {
+    "title": "【Cloudflare】AI エージェント向けブラウザ Kitesurf を手元の Mac で動かして、Chrome と比べてみた",
+    "url": "https://kt-tech.blog/blogs/cloudflare-kitesurf-local-mac",
+    "date": "2026-12-31",
+    "description": "Cloudflare の AI エージェント向けブラウザ Kitesurf を、手元の Mac で Docker とソースの両方から動かしました。Chrome と比べた速さとメモリ、日本語の太字や縦書きの崩れ、PDF のエラーの回避方法を実測で書きます。",
+    "source": "kt-tech.blog"
+  },
+  {
     "title": "【Claude Code】外部スキルを入れる前の点検手順。導入元の確かめ方と同梱スクリプトの読み方",
     "url": "https://kt-tech.blog/blogs/claude-code-skill-inspection",
     "date": "2026-12-29",
@@ -46,13 +53,6 @@
     "url": "https://kt-tech.blog/blogs/lgtmkit-dev-02-cloudflare-stack",
     "date": "2026-12-14",
     "description": "Void・D1・R2・Images binding で、Cloudflare だけで LGTM 画像のサービスを作りました。Openverse の 429 で Wikimedia Commons に切り替えた経緯も書きます。",
-    "source": "kt-tech.blog"
-  },
-  {
-    "title": "【LGTMKit 開発記 #3】GitHub ログインと Workers AI で、誰でも投稿できるようにする",
-    "url": "https://kt-tech.blog/blogs/lgtmkit-dev-03-upload-and-moderation",
-    "date": "2026-12-14",
-    "description": "GitHub ログインで画像を投稿できるようにし、Workers AI の Clef で投稿画像を確率としきい値でチェックする仕組みを作りました。",
     "source": "kt-tech.blog"
   },
   {
